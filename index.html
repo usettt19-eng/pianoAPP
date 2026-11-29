@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090b12" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>KeysPulse — Aprende Piano Desde Cero (Método Chord-First & Roadmap 30 Días)</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=lyrics1" />
+</head>
+<body>
+  <!-- MODAL DE ONBOARDING: "DE CERO A SONAR EN 90 SEGUNDOS" -->
+  <div id="onboarding-modal" class="modal-overlay active">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="brand-badge">🎹 KEYSPULSE · ESTUDIO INTERACTIVO</div>
+        <h1>De Cero a Sonar en <span class="gradient-text">90 Segundos</span></h1>
+        <p>Sin teoría pesada. Configura tu equipo, elige el sonido de tu banda y desbloquea el Do Central.</p>
+      </div>
+
+      <div class="onboarding-steps">
+        <!-- Paso 1: Equipo -->
+        <div class="onboarding-step">
+          <div class="step-title"><span class="step-num">1</span> ¿Con qué vas a tocar hoy?</div>
+          <div class="option-grid" id="onboard-input-options">
+            <button class="option-btn selected" data-input="keyboard">
+              <span class="opt-icon">💻</span>
+              <span class="opt-name">Teclado PC / Pantalla</span>
+              <span class="opt-desc">Usa las teclas A-L / Z-M o haz clic directo</span>
+            </button>
+            <button class="option-btn" data-input="midi">
+              <span class="opt-icon">🔌</span>
+              <span class="opt-name">Teclado USB / MIDI</span>
+              <span class="opt-desc">Detección plug & play en tiempo real</span>
+            </button>
+            <button class="option-btn" data-input="mic">
+              <span class="opt-icon">🎙️</span>
+              <span class="opt-name">Piano Acústico / Mic</span>
+              <span class="opt-desc">Detector de frecuencias por micrófono</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Paso 2: Vibe Musical -->
+        <div class="onboarding-step">
+          <div class="step-title"><span class="step-num">2</span> Elige el estilo de tu primera banda (Backing Track)</div>
+          <div class="option-grid" id="onboard-vibe-options">
+            <button class="option-btn selected" data-vibe="lofi">
+              <span class="opt-icon">🎧</span>
+              <span class="opt-name">Lo-Fi & Chill Beats</span>
+              <span class="opt-desc">Pulso suave a 60 BPM ideal para empezar</span>
+            </button>
+            <button class="option-btn" data-vibe="synthwave">
+              <span class="opt-icon">⚡</span>
+              <span class="opt-name">Indie Pop / Synthwave</span>
+              <span class="opt-desc">Bajos profundos y sintetizadores modernos</span>
+            </button>
+            <button class="option-btn" data-vibe="epic">
+              <span class="opt-icon">🎬</span>
+              <span class="opt-name">Epic Soundtrack</span>
+              <span class="opt-desc">Cuerdas de cine que hacen gigante cada nota</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Paso 3: Prueba de Sonido Instantánea (Do Central C4) -->
+        <div class="onboarding-step highlight-step">
+          <div class="step-title">
+            <span class="step-num">3</span> Misión Cero: Localiza el Do Central (C4 / Do)
+          </div>
+          <p class="step-hint">
+            Mira las teclas negras: solo existen grupos de <strong>2 mellizas</strong> y <strong>3 trillizas</strong>. 
+            Toca la tecla blanca justo a la izquierda del grupo central de 2 teclas negras (o presiona la tecla <kbd>A</kbd> en tu PC).
+          </p>
+          <div class="mini-finder-wrap">
+            <button id="onboarding-c4-btn" class="c4-trigger-btn">
+              <span class="pulse-ring"></span>
+              🎯 Tocar Do Central (C4 / Do) — Tecla [A]
+            </button>
+            <div id="onboarding-c4-status" class="c4-status">Esperando señal de C4 (261.63 Hz)...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="start-app-btn" class="primary-cta-btn">
+          🚀 Entrar al Estudio e Iniciar Reto de 5 Minutos (Semana 1)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRA SUPERIOR (HUD PRINCIPAL) -->
+  <header class="topbar">
+    <div class="brand-area">
+      <div class="logo-mark">KP</div>
+      <div>
+        <div class="brand-name">KeysPulse <span class="version-pill">PROTOTIPO v1.0</span></div>
+        <div class="brand-sub">Método Chord-First · Rutina 30m · Roadmap 30 Días</div>
+      </div>
+    </div>
+
+    <!-- CRONÓMETRO GAMIFICADO DE 30 MINUTOS (4 BLOQUES) -->
+    <div class="routine-hud">
+      <div class="routine-blocks" id="routine-blocks-nav">
+        <button class="routine-pill active" data-block="1" title="Bloque 1: Postura y Escala de 5 Dedos">
+          <span class="b-dot"></span>
+          <span class="b-label">1. Calentamiento</span>
+          <span class="b-time">5m</span>
+        </button>
+        <button class="routine-pill" data-block="2" title="Bloque 2: SmartChords, Inversiones y Paso del Pulgar">
+          <span class="b-dot"></span>
+          <span class="b-label">2. Técnica & Acordes</span>
+          <span class="b-time">10m</span>
+        </button>
+        <button class="routine-pill" data-block="3" title="Bloque 3: Estudio de Canción, Manos Separadas y Looping">
+          <span class="b-dot"></span>
+          <span class="b-label">3. Canción & Loop</span>
+          <span class="b-time">10m</span>
+        </button>
+        <button class="routine-pill" data-block="4" title="Bloque 4: Improvisación con Banda en Vivo">
+          <span class="b-dot"></span>
+          <span class="b-label">4. Jam Session</span>
+          <span class="b-time">5m</span>
+        </button>
+      </div>
+
+      <div class="timer-controls">
+        <div class="timer-display" id="timer-display">05:00</div>
+        <button id="timer-toggle-btn" class="icon-btn" title="Iniciar/Pausar Cronómetro de Bloque">▶</button>
+        <button id="timer-reset-btn" class="icon-btn" title="Reiniciar Bloque">↺</button>
+      </div>
+    </div>
+
+    <!-- ESTADÍSTICAS Y ENTRADA -->
+    <div class="status-hud">
+      <div class="stat-chip streak-chip" title="Racha de días practicados">
+        🔥 <span id="streak-count">1</span> Día
+      </div>
+      <div class="stat-chip xp-chip" title="Puntos de experiencia musical">
+        ⚡ <span id="xp-count">0</span> XP · <span id="user-rank">Rookie</span>
+      </div>
+      <button id="input-mode-btn" class="stat-chip input-chip" title="Cambiar método de entrada o abrir Onboarding">
+        🎹 <span id="active-input-label">Teclado PC</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- NAVEGACIÓN DE VISTAS PRINCIPALES -->
+  <nav class="subnav">
+    <div class="subnav-tabs">
+      <button class="subtab active" data-view="studio">🎛️ Estudio Interactivo (Bloques 1–4)</button>
+      <button class="subtab game-tab" data-view="synthesia">🎮 Juego Cascada Synthesia (MIDI)</button>
+      <button class="subtab" data-view="roadmap">🗓️ Roadmap Estructurado de 30 Días</button>
+      <button class="subtab" data-view="ergonomics">🧘 Postura, Ergonomía y Teoría Dual</button>
+    </div>
+    <div class="subnav-right">
+      <div class="kb-size-control" title="Ajusta el número de teclas al tamaño real de tu piano o teclado MIDI">
+        <label for="global-kb-size">🎹 Teclado:</label>
+        <select id="global-kb-size" class="modern-select compact-select">
+          <option value="61" selected>61 Teclas (C2–C7 · 5 Octavas)</option>
+          <option value="29">29 Teclas (Zoom C3–E5)</option>
+          <option value="37">37 Teclas (C3–C6 · 3 Octavas)</option>
+          <option value="49">49 Teclas (C2–C6 · 4 Octavas)</option>
+          <option value="76">76 Teclas (E1–G7)</option>
+          <option value="88">88 Teclas (A0–C8 · Piano Completo)</option>
+          <option value="custom" id="kb-custom-opt">Personalizado (MIDI)</option>
+        </select>
+        <button id="calibrate-midi-kb-btn" class="mini-toggle" title="Toca la primera y la última tecla de tu piano MIDI para ajustar el teclado automáticamente">
+          🎯 Auto-Ajustar con mi Piano
+        </button>
+      </div>
+      <span class="notation-badge">Cifrado Dual: <strong>C=Do · D=Re · E=Mi · F=Fa · G=Sol · A=La · B=Si</strong></span>
+    </div>
+  </nav>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="workspace">
+    <!-- VISTA 1: ESTUDIO INTERACTIVO -->
+    <section id="view-studio" class="view-section active">
+      <div class="studio-grid">
+        <!-- COLUMNA IZQUIERDA/CENTRAL: ESCENARIO MUSICAL -->
+        <div class="stage-column">
+
+          <!-- PANEL CONTEXTUAL DEL BLOQUE ACTIVO -->
+          <div class="module-card" id="active-module-panel">
+            <!-- CONTENIDO BLOQUE 1: CALENTAMIENTO Y RETO 5 MINUTOS -->
+            <div class="block-content active" data-block-panel="1">
+              <div class="module-header">
+                <div>
+                  <span class="module-tag cyan">SEMANA 1 · BLOQUE 1 (5 MIN)</span>
+                  <h2>Misión: "Gravedad Cero y las 5 Notas de Control"</h2>
+                </div>
+                <div class="exercise-selector">
+                  <button class="chip-btn active" data-b1-mode="posture">1. Check Corporal</button>
+                  <button class="chip-btn" data-b1-mode="right5">2. Mano Derecha (C4–G4)</button>
+                  <button class="chip-btn" data-b1-mode="left5">3. Mano Izquierda (C3–G3)</button>
+                  <button class="chip-btn" data-b1-mode="boss">4. Boss Fight (Sin etiquetas)</button>
+                </div>
+              </div>
+
+              <!-- Checklist Postural Interactiva -->
+              <div id="b1-posture-box" class="posture-check-bar">
+                <div class="posture-item" id="pcheck-1">
+                  <input type="checkbox" id="chk-elbows" />
+                  <label for="chk-elbows"><strong>1. Codos > 90°:</strong> Antebrazos paralelos al suelo y libres.</label>
+                </div>
+                <div class="posture-item" id="pcheck-2">
+                  <input type="checkbox" id="chk-shoulders" />
+                  <label for="chk-shoulders"><strong>2. Hombros Sueltos:</strong> Sin tensión en trapecios; usa la gravedad.</label>
+                </div>
+                <div class="posture-item" id="pcheck-3">
+                  <input type="checkbox" id="chk-wrists" />
+                  <label for="chk-wrists"><strong>3. Mano Esfera:</strong> Dedos curvos y muñeca amortiguadora.</label>
+                </div>
+                <button id="b1-start-scale-btn" class="action-pill-btn">▶ Iniciar Escala 5 Dedos (60 BPM)</button>
+              </div>
+
+              <!-- Progreso de la secuencia actual -->
+              <div class="sequence-bar">
+                <div class="seq-label">Secuencia Objetivo:</div>
+                <div id="b1-sequence-steps" class="seq-steps"></div>
+                <div class="evenness-meter" title="Mide qué tan uniforme es el ataque y ritmo de tus dedos">
+                  <span>Uniformidad:</span>
+                  <div class="meter-track"><div id="evenness-fill" class="meter-fill" style="width: 88%;"></div></div>
+                  <strong id="evenness-val">88%</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- CONTENIDO BLOQUE 2: TÉCNICA, SMARTCHORDS E INVERSIONES -->
+            <div class="block-content" data-block-panel="2">
+              <div class="module-header">
+                <div>
+                  <span class="module-tag amber">MÉTODO CHORD-FIRST · BLOQUE 2 (10 MIN)</span>
+                  <h2>Las 6 Tríadas Esenciales, Inversiones y Paso del Pulgar</h2>
+                </div>
+                <div class="exercise-selector">
+                  <button class="chip-btn active" data-b2-mode="triads">6 Tríadas Blancas</button>
+                  <button class="chip-btn" data-b2-mode="smart">Conexión SmartChords (Inversiones)</button>
+                  <button class="chip-btn" data-b2-mode="thumb">Paso del Pulgar (Thumb Tuck)</button>
+                  <button class="chip-btn" data-b2-mode="contrary">Movimiento Contrario</button>
+                </div>
+              </div>
+
+              <div class="chords-toolbar" id="b2-triads-Controls">
+                <div class="chord-buttons" id="chord-selector-btns">
+                  <button class="chord-btn active" data-chord="C"><strong>C</strong><span>Do Mayor</span></button>
+                  <button class="chord-btn" data-chord="G"><strong>G</strong><span>Sol Mayor</span></button>
+                  <button class="chord-btn" data-chord="Am"><strong>Am</strong><span>La menor</span></button>
+                  <button class="chord-btn" data-chord="F"><strong>F</strong><span>Fa Mayor</span></button>
+                  <button class="chord-btn" data-chord="Dm"><strong>Dm</strong><span>Re menor</span></button>
+                  <button class="chord-btn" data-chord="Em"><strong>Em</strong><span>Mi menor</span></button>
+                </div>
+
+                <div class="inversion-controls">
+                  <label>Posición / Inversión:</label>
+                  <div class="inv-pills" id="inversion-selector">
+                    <button class="inv-btn active" data-inv="0">Fundamental (1-3-5)</button>
+                    <button class="inv-btn" data-inv="1">1ª Inversión (1-2-5)</button>
+                    <button class="inv-btn" data-inv="2">2ª Inversión (1-3-5)</button>
+                  </div>
+                  <button id="play-selected-chord-btn" class="action-pill-btn">🔊 Escuchar & Marcar en Teclado</button>
+                </div>
+              </div>
+
+              <div id="b2-chord-detail" class="chord-detail-strip">
+                <span id="chord-formula-text"><strong>Do Mayor (C):</strong> Do4 (1) + Mi4 (3) + Sol4 (5) · <em>Sensación luminosa y estable</em></span>
+                <span id="common-note-badge" class="pivot-badge">🟢 Nota Pivote Común: Do4 (No levantes el dedo 1 al ir a Fa Mayor)</span>
+              </div>
+            </div>
+
+            <!-- CONTENIDO BLOQUE 3: ESTUDIO DE CANCIÓN, MANOS SEPARADAS Y LOOPING -->
+            <div class="block-content" data-block-panel="3">
+              <div class="module-header">
+                <div>
+                  <span class="module-tag magenta">ESTUDIO PROFESIONAL · BLOQUE 3 (10 MIN)</span>
+                  <h2>Fragmentación por Compases, Manos Separadas y Modo Bucle</h2>
+                </div>
+                <div class="song-selector-wrap">
+                  <label for="song-select">Canción:</label>
+                  <select id="song-select" class="modern-select">
+                    <optgroup label="🎸 Rock en Español — Himnos Legendarios">
+                      <option value="mariposa">🦋 Fito Páez — Mariposa Tecknicolor (Riff de Piano en Do · 4/4)</option>
+                      <option value="musica_ligera">⚡ Soda Stereo — De Música Ligera (Bm - G - D - A · 4/4)</option>
+                      <option value="lamento">🔥 Enanitos Verdes — Lamento Boliviano (Mi menor · 4/4)</option>
+                      <option value="hombre_g">😎 Hombres G — Devuélveme a mi chica (C - Am - F - G · 100% Blancas)</option>
+                      <option value="afuera">🌵 Caifanes — Afuera (Riff + Coro en La menor · 4/4)</option>
+                      <option value="rayando">☀️ Maná — Rayando el Sol (Balada Piano Rock · 4/4)</option>
+                      <option value="la_flaca">🌴 Jarabe de Palo — La Flaca (Am - E - G - D - F - C · 4/4)</option>
+                      <option value="calamaro_flaca">🎹 Andrés Calamaro — Flaca (Intro + Solo de Piano · 4/4)</option>
+                    </optgroup>
+                    <optgroup label="🌟 Pop, Series & Clásicos">
+                      <option value="worlds">🌟 Kally's Mashup: Worlds Collide — Maia Reficco (4/4)</option>
+                      <option value="elise">🌹 Clásico: Para Elisa — Beethoven (Tema en La menor - 3/4)</option>
+                      <option value="ode">🎵 Sem 1: Himno a la Alegría (Beethoven Simplificado - 4/4)</option>
+                      <option value="pop">🔥 Sem 2: Progresión Pop Universal (C - G - Am - F Inversión)</option>
+                      <option value="greensleeves">🌿 Sem 3: Greensleeves (Vals en 3/4 · Lectura Dual)</option>
+                      <option value="liveband">⚡ Sem 4: Desafío Final "Sunset Pulse" (Arpegios + Banda)</option>
+                    </optgroup>
+                  </select>
+                </div>
+              </div>
+
+              <div class="practice-tools-bar">
+                <div class="tool-group">
+                  <span class="tool-label">Manos:</span>
+                  <button class="chip-btn" data-hand="left">🤚 Izquierda (Fa)</button>
+                  <button class="chip-btn" data-hand="right">✋ Derecha (Sol)</button>
+                  <button class="chip-btn active" data-hand="both">🙌 Ambas Manos</button>
+                </div>
+
+                <div class="tool-group">
+                  <span class="tool-label">Modo Bucle (Looping):</span>
+                  <button class="chip-btn active" data-loop="all">Todo</button>
+                  <button class="chip-btn" data-loop="m12">🔁 Compases 1–2</button>
+                  <button class="chip-btn" data-loop="m34">🔁 Compases 3–4</button>
+                  <span class="loop-counter">Bucle: <strong id="loop-rep-count">0</strong>/20</span>
+                </div>
+
+                <div class="tool-group">
+                  <button id="song-play-btn" class="action-pill-btn">▶ Reproducir Guía Interactiva</button>
+                </div>
+              </div>
+
+              <!-- PARTITURA DE LETRA, ACORDES Y NOTAS SINCRONIZADA (LEAD SHEET) -->
+              <div class="lyrics-lead-sheet" id="studio-lyrics-sheet">
+                <div class="lyrics-sheet-header">
+                  <span class="lyrics-badge">🎤 LETRA & PARTITURA DE ACORDES SINCRONIZADA</span>
+                  <span id="studio-current-verse" class="studio-verse-highlight">Toca cualquier sílaba o nota en tu piano MIDI para seguir la letra...</span>
+                </div>
+                <div id="studio-lyrics-measures" class="lyrics-measures-grid"></div>
+              </div>
+            </div>
+
+            <!-- CONTENIDO BLOQUE 4: JAM SESSION LIBRE -->
+            <div class="block-content" data-block-panel="4">
+              <div class="module-header">
+                <div>
+                  <span class="module-tag emerald">LIVE BAND · BLOQUE 4 (5 MIN)</span>
+                  <h2>Jam Session Libre sobre Progresión C → G → Am → F</h2>
+                </div>
+                <div class="jam-controls">
+                  <button id="jam-toggle-btn" class="action-pill-btn">🔥 Lanzar Banda en Vivo (C - G - Am - F)</button>
+                  <button id="jam-record-btn" class="chip-btn">⏺ Grabar Mi Impro</button>
+                  <button id="jam-replay-btn" class="chip-btn" disabled>▶ Escuchar Grabación</button>
+                </div>
+              </div>
+              <div class="jam-progression-strip" id="jam-progression-strip">
+                <div class="jam-bar active" data-jambar="0"><span>Compás 1</span><strong>C (Do Mayor)</strong><small>Bajo: C3 · Notas: C-D-E-G-A</small></div>
+                <div class="jam-bar" data-jambar="1"><span>Compás 2</span><strong>G (Sol Mayor)</strong><small>Bajo: G2 · Notas: G-A-B-D-E</small></div>
+                <div class="jam-bar" data-jambar="2"><span>Compás 3</span><strong>Am (La menor)</strong><small>Bajo: A2 · Notas: A-C-D-E-G</small></div>
+                <div class="jam-bar" data-jambar="3"><span>Compás 4</span><strong>F (Fa Mayor)</strong><small>Bajo: F2 · Notas: F-G-A-C-D</small></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ESCENARIO DE VISUALIZACIÓN DUAL (GRAN PENTAGRAMA + PIANO ROLL) -->
+          <div class="dual-visualizer-card">
+            <div class="visualizer-topbar">
+              <div class="vis-title">
+                <span class="live-dot"></span>
+                <strong>VISUALIZACIÓN DUAL SINCRONIZADA:</strong> Gran Pentagrama (Sol/Fa) + Piano Roll
+              </div>
+              <div class="vis-toggles">
+                <button id="toggle-mnemonic-btn" class="mini-toggle active" title="Muestra reglas mnemotécnicas FACE y líneas en el pentagrama">
+                  🎼 Guía FACE / Claves: ON
+                </button>
+                <button id="toggle-labels-btn" class="mini-toggle active" title="Muestra u oculta los nombres C/Do en las teclas">
+                  🏷️ Etiquetas C/Do: ON
+                </button>
+                <div id="accuracy-feedback" class="accuracy-pill">Toca cualquier tecla para empezar</div>
+              </div>
+            </div>
+
+            <div class="canvas-wrapper">
+              <canvas id="dual-canvas" width="920" height="270"></canvas>
+            </div>
+          </div>
+
+          <!-- TECLADO INTERACTIVO (C3 A E5) -->
+          <div class="piano-dock-card">
+            <div class="piano-dock-header">
+              <div class="legend-items">
+                <span class="leg-item"><i class="dot-lh"></i> Mano Izquierda (Clave de Fa · Teclas Z–M)</span>
+                <span class="leg-item"><i class="dot-rh"></i> Mano Derecha (Clave de Sol · Teclas A–L / W–P)</span>
+                <span class="leg-item"><i class="dot-pivot"></i> Nota Común / Pivote (Inversión)</span>
+                <span class="leg-item"><i class="dot-c4"></i> ★ Do Central (C4)</span>
+              </div>
+              <div class="sustain-control">
+                <label><input type="checkbox" id="sustain-toggle" checked /> Pedal Sustain Suave (Legato)</label>
+              </div>
+            </div>
+
+            <div id="piano-keyboard" class="piano-keyboard" aria-label="Teclado de piano interactivo">
+              <!-- Generado dinámicamente por app.js (C3 a E5) -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- COLUMNA DERECHA: COACH IA, METRÓNOMO, MEZCLADOR DE BANDA Y LOGROS -->
+        <aside class="sidebar-column">
+          <!-- COACH IA Y CONTEO EN VOZ ALTA -->
+          <div class="side-card coach-card">
+            <div class="side-card-header">
+              <span>🤖 COACH PEDAGÓGICO EN VIVO</span>
+              <span class="pulse-badge" id="voice-count-badge">Pulso: 1 - 2 - 3 - 4</span>
+            </div>
+            <p id="coach-message" class="coach-text">
+              ¡Bienvenido al Día 1! Relaja los hombros, ubica el grupo de <strong>2 teclas negras</strong> en el centro y coloca el pulgar derecho (Dedo 1) sobre <strong>C4 (Do Central)</strong>.
+            </p>
+            <div class="rhythm-count-strip" id="beat-leds">
+              <div class="beat-led active" data-beat="1"><span>1</span><small>Uno</small></div>
+              <div class="beat-led" data-beat="2"><span>2</span><small>Dos</small></div>
+              <div class="beat-led" data-beat="3"><span>3</span><small>Tres</small></div>
+              <div class="beat-led" data-beat="4"><span>4</span><small>Cuatro</small></div>
+            </div>
+          </div>
+
+          <!-- CONTROL DE TEMPO Y METRÓNOMO -->
+          <div class="side-card tempo-card">
+            <div class="side-card-header">
+              <span>⏱️ METRÓNOMO & CONTROL DE TEMPO</span>
+              <strong id="bpm-label" class="cyan-text">60 BPM</strong>
+            </div>
+            <input type="range" id="bpm-slider" min="40" max="130" value="60" class="modern-slider" />
+            <div class="tempo-presets">
+              <button class="preset-btn active" data-bpm="60">🐢 60% (60 BPM)</button>
+              <button class="preset-btn" data-bpm="80">🚶 80% (80 BPM)</button>
+              <button class="preset-btn" data-bpm="100">🔥 100% (100 BPM)</button>
+            </div>
+            <div class="metro-actions">
+              <button id="metronome-toggle-btn" class="secondary-btn">🔔 Activar Metrónomo Sonoro</button>
+              <select id="meter-select" class="mini-select" title="Cambiar métrica de compás">
+                <option value="4">Compás 4/4</option>
+                <option value="3">Compás 3/4 (Vals)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- MEZCLADOR MULTIPISTA (BACKING TRACKS) -->
+          <div class="side-card mixer-card">
+            <div class="side-card-header">
+              <span>🎚️ MEZCLADOR DE BANDA (BACKING TRACK)</span>
+              <select id="band-style-select" class="mini-select">
+                <option value="lofi">🎧 Lo-Fi Chill</option>
+                <option value="synthwave">⚡ Synthwave</option>
+                <option value="epic">🎬 Epic Strings</option>
+              </select>
+            </div>
+
+            <div class="mixer-tracks">
+              <div class="track-row">
+                <button class="track-mute-btn active" data-track="drums">🥁 Batería</button>
+                <input type="range" class="track-vol" data-track-vol="drums" min="0" max="100" value="75" />
+              </div>
+              <div class="track-row">
+                <button class="track-mute-btn active" data-track="bass">🎸 Bajo</button>
+                <input type="range" class="track-vol" data-track-vol="bass" min="0" max="100" value="80" />
+              </div>
+              <div class="track-row">
+                <button class="track-mute-btn active" data-track="pad">🎹 Pad / Cuerdas</button>
+                <input type="range" class="track-vol" data-track-vol="pad" min="0" max="100" value="65" />
+              </div>
+              <div class="track-row">
+                <button class="track-mute-btn active" data-track="guide">🔊 Piano Guía</button>
+                <input type="range" class="track-vol" data-track-vol="guide" min="0" max="100" value="85" />
+              </div>
+            </div>
+          </div>
+
+          <!-- MICRO-LOGROS DESBLOQUEADOS -->
+          <div class="side-card achievements-card">
+            <div class="side-card-header">
+              <span>🏆 MICRO-LOGROS DE LA SEMANA</span>
+              <span id="badges-count">1 / 6</span>
+            </div>
+            <div class="badges-grid" id="achievements-grid">
+              <div class="badge-item unlocked" data-badge="c4">
+                <span class="b-icon">🎯</span>
+                <div><strong>Punto Cero</strong><small>Do Central (C4) localizado</small></div>
+              </div>
+              <div class="badge-item" data-badge="posture">
+                <span class="b-icon">🧘</span>
+                <div><strong>Piloto Ergonómico</strong><small>Check postural completado</small></div>
+              </div>
+              <div class="badge-item" data-badge="fivefingers">
+                <span class="b-icon">🖐️</span>
+                <div><strong>Control de 5 Notas</strong><small>Escala C-D-E-F-G completada</small></div>
+              </div>
+              <div class="badge-item" data-badge="chords">
+                <span class="b-icon">🎹</span>
+                <div><strong>Arquitecto Pop</strong><small>Probar las 6 tríadas blancas</small></div>
+              </div>
+              <div class="badge-item" data-badge="loop">
+                <span class="b-icon">🔁</span>
+                <div><strong>Maestro del Bucle</strong><small>Practicar con canción o loop</small></div>
+              </div>
+              <div class="badge-item" data-badge="jam">
+                <span class="b-icon">🎸</span>
+                <div><strong>Live Band Rockstar</strong><small>Improvisar en Jam Session</small></div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VISTA 2: ROADMAP ESTRUCTURADO DE 30 DÍAS -->
+    <section id="view-roadmap" class="view-section">
+      <div class="roadmap-header-card">
+        <div>
+          <span class="module-tag cyan">PLAN DE ENTRENAMIENTO GUIADO</span>
+          <h2>Roadmap Estructurado de 30 Días (4 Semanas)</h2>
+          <p>Marca cada bloque completado para guardar tu avance y cargar sus ejercicios directamente en el Estudio Interactivo.</p>
+        </div>
+        <div class="roadmap-progress-box">
+          <div class="rp-top">
+            <span>Progreso Total del Mes</span>
+            <strong id="roadmap-pct">7% (1 / 15 Hitos)</strong>
+          </div>
+          <div class="meter-track large"><div id="roadmap-bar-fill" class="meter-fill" style="width: 7%;"></div></div>
+        </div>
+      </div>
+
+      <div class="weeks-grid" id="roadmap-weeks-container">
+        <!-- Renderizado dinámico por app.js con las 4 semanas y 30 días -->
+      </div>
+    </section>
+
+    <!-- VISTA 3: POSTURA, ERGONOMÍA Y LECTURA DUAL -->
+    <section id="view-ergonomics" class="view-section">
+      <div class="ergo-grid">
+        <div class="ergo-card">
+          <span class="module-tag cyan">FUNDAMENTOS & ELECCIÓN DE INSTRUMENTO</span>
+          <h3>Acústico vs. Digital y Expectativas Reales</h3>
+          <p>El progreso pianístico depende de la frecuencia del estímulo neurológico: <strong>20 a 30 minutos diarios</strong> superan ampliamente a una sesión aislada de 3 horas el fin de semana.</p>
+          <ul class="ergo-list">
+            <li><strong>Teclas Contrapesadas (Weighted/Hammer Action):</strong> Indispensables para controlar la dinámica desde <em>piano</em> (suave) hasta <em>forte</em> (intenso) usando el peso del brazo.</li>
+            <li><strong>88 vs 61 Teclas:</strong> 88 teclas es el estándar definitivo; un teclado de 61 teclas con sensibilidad al tacto y salida USB/MIDI + auriculares es totalmente funcional para tus primeros meses.</li>
+            <li><strong>Hitos Reales:</strong> 1 Semana (Postura + Acompañamiento Pop básico) · 1 Mes (6 Tríadas blancas + Inversiones fluidas + Melodías a dos manos) · 3 Meses (Coordinación asimétrica + Lectura de nivel inicial a tempo).</li>
+          </ul>
+        </div>
+
+        <div class="ergo-card">
+          <span class="module-tag emerald">ALINEACIÓN ANATÓMICA CADENA POR CADENA</span>
+          <h3>Las 5 Reglas de Oro de la Ergonomía</h3>
+          <ul class="ergo-list">
+            <li><strong>1. Ajuste del Asiento:</strong> Banqueta a una altura donde tus antebrazos queden paralelos al suelo y los codos ligeramente por delante del torso (>90°).</li>
+            <li><strong>2. Eje Espinal:</strong> Espalda erguida sin rigidez, apoyando el peso sobre los isquiones.</li>
+            <li><strong>3. Hombros y Gravedad:</strong> Hombros siempre abajo y sueltos. Deja caer el peso del brazo en la tecla en lugar de apretar con fuerza bruta.</li>
+            <li><strong>4. Mano en Esfera Suave:</strong> Dedos curvos atacando con la yema carnosa (nunca uñas planas) y el pulgar apoyado sobre su borde lateral externo.</li>
+            <li><strong>5. Muñeca Amortiguadora:</strong> Elástica y nivelada con el teclado, absorbiendo el impacto con micro-movimientos suaves.</li>
+          </ul>
+        </div>
+
+        <div class="ergo-card full-span">
+          <span class="module-tag amber">SISTEMA DE LECTURA DUAL Y DURACIÓN RÍTMICA</span>
+          <h3>Cifrado Anglosajón, Gran Pentagrama y Conteo en Voz Alta</h3>
+          <div class="theory-tables-wrap">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Cifrado Anglosajón</th>
+                  <th>C</th>
+                  <th>D</th>
+                  <th>E</th>
+                  <th>F</th>
+                  <th>G</th>
+                  <th>A</th>
+                  <th>B</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Nota Tradicional</strong></td>
+                  <td>Do</td>
+                  <td>Re</td>
+                  <td>Mi</td>
+                  <td>Fa</td>
+                  <td>Sol</td>
+                  <td>La</td>
+                  <td>Si</td>
+                </tr>
+                <tr>
+                  <td><strong>Tríada Diatónica en Do Mayor</strong></td>
+                  <td>C (Mayor)</td>
+                  <td>Dm (menor)</td>
+                  <td>Em (menor)</td>
+                  <td>F (Mayor)</td>
+                  <td>G (Mayor)</td>
+                  <td>Am (menor)</td>
+                  <td>B° (dism)</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="rhythm-cards">
+              <div class="r-box"><strong>𝅝 Redonda</strong><span>4 tiempos</span><small>"Uno, dos, tres, cuatro"</small></div>
+              <div class="r-box"><strong>𝅗𝅥 Blanca</strong><span>2 tiempos</span><small>"Uno, dos"</small></div>
+              <div class="r-box"><strong>♩ Negra</strong><span>1 tiempo</span><small>"Uno"</small></div>
+              <div class="r-box"><strong>♪ Corchea</strong><span>1/2 tiempo</span><small>"Uno y"</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 4: MODO JUEGO CASCADA SYNTHESIA (CONTROLADO POR PIANO MIDI) -->
+    <section id="view-synthesia" class="view-section">
+      <div class="synthesia-container" id="synthesia-fullscreen-box">
+        <!-- BARRA DE CONTROL ARCADE SUPERIOR -->
+        <div class="syn-hud-bar">
+          <div class="syn-controls-left">
+            <select id="syn-song-select" class="modern-select syn-select">
+              <optgroup label="🎸 Rock en Español — Himnos Legendarios">
+                <option value="mariposa">🦋 Fito Páez — Mariposa Tecknicolor (Piano Rock)</option>
+                <option value="musica_ligera">⚡ Soda Stereo — De Música Ligera</option>
+                <option value="lamento">🔥 Enanitos Verdes — Lamento Boliviano</option>
+                <option value="hombre_g">😎 Hombres G — Devuélveme a mi chica (Teclas Blancas)</option>
+                <option value="afuera">🌵 Caifanes — Afuera</option>
+                <option value="rayando">☀️ Maná — Rayando el Sol</option>
+                <option value="la_flaca">🌴 Jarabe de Palo — La Flaca</option>
+                <option value="calamaro_flaca">🎹 Andrés Calamaro — Flaca</option>
+              </optgroup>
+              <optgroup label="🌟 Pop, Series & Clásicos">
+                <option value="worlds" selected>🌟 Kally's Mashup — Worlds Collide (Maia Reficco)</option>
+                <option value="elise">🌹 Para Elisa — Beethoven (La menor)</option>
+                <option value="ode">🎵 Himno a la Alegría — Beethoven</option>
+                <option value="pop">🔥 Progresión Pop Universal (C - G - Am - F)</option>
+                <option value="greensleeves">🌿 Greensleeves (Vals 3/4)</option>
+                <option value="liveband">⚡ Sunset Pulse (Arpegios & Acordes)</option>
+              </optgroup>
+            </select>
+
+            <button id="syn-play-btn" class="action-pill-btn syn-play">▶ Jugar (o toca Do4 en tu Piano)</button>
+            <button id="syn-restart-btn" class="chip-btn" title="Reiniciar canción (o toca C3 en pausa)">↺ Reiniciar</button>
+            <select id="syn-kb-size" class="modern-select compact-select" title="Número de teclas visibles en pantalla">
+              <option value="61" selected>🎹 61 Teclas (C2–C7)</option>
+              <option value="29">🔍 29 Teclas (Zoom C3–E5)</option>
+              <option value="37">🎹 37 Teclas (C3–C6)</option>
+              <option value="49">🎹 49 Teclas (C2–C6)</option>
+              <option value="76">🎹 76 Teclas (E1–G7)</option>
+              <option value="88">🎼 88 Teclas (A0–C8)</option>
+              <option value="custom" id="syn-kb-custom-opt">🎯 Personalizado</option>
+            </select>
+          </div>
+
+          <div class="syn-controls-center">
+            <button id="syn-wait-btn" class="chip-btn active" title="La cascada espera a que presiones la tecla correcta en tu piano MIDI">
+              ⏳ Esperar Mi Piano MIDI: ON
+            </button>
+
+            <div class="syn-hand-pills">
+              <button class="chip-btn syn-hand-rh" data-syn-hand="right" title="Practicar solo Mano Derecha (barras verdes); la Mano Izquierda suena sola">
+                ✋ Solo Derecha (Verde)
+              </button>
+              <button class="chip-btn syn-hand-lh" data-syn-hand="left" title="Practicar solo Mano Izquierda (barras azules); la Mano Derecha suena sola">
+                🤚 Solo Izquierda (Azul)
+              </button>
+              <button class="chip-btn active" data-syn-hand="both" title="Tocar con ambas manos en el piano MIDI">
+                🙌 Las Dos Manos
+              </button>
+            </div>
+
+            <div class="syn-speed-pills">
+              <button class="chip-btn" data-syn-speed="0.5">🐢 0.5x</button>
+              <button class="chip-btn" data-syn-speed="0.75">0.75x</button>
+              <button class="chip-btn active" data-syn-speed="1">1.0x</button>
+              <button class="chip-btn" data-syn-speed="1.25">⚡ 1.25x</button>
+            </div>
+          </div>
+
+          <div class="syn-score-right">
+            <div class="syn-stat"><span>PUNTOS</span><strong id="syn-score">0</strong></div>
+            <div class="syn-stat combo"><span>COMBO</span><strong id="syn-combo">x0 🔥</strong></div>
+            <div class="syn-stat"><span>PRECISIÓN</span><strong id="syn-acc">100%</strong></div>
+            <button id="syn-fullscreen-btn" class="icon-btn" title="Pantalla Completa para Atril de Tablet">⛶</button>
+          </div>
+        </div>
+
+        <!-- ESCENARIO DE CASCADA VERTICAL + TECLADO ALINEADO 1:1 -->
+        <div class="synthesia-stage">
+          <!-- BARRA DE LETRA (KARAOKE) Y ACORDE EN TIEMPO REAL -->
+          <div class="syn-karaoke-bar" id="syn-karaoke-bar">
+            <div class="syn-karaoke-chord" id="syn-karaoke-chord">C</div>
+            <div class="syn-karaoke-body">
+              <div class="syn-karaoke-verse" id="syn-karaoke-verse">🎤 Letra sincronizada lista — Toca Do4 o presiona ▶ Jugar</div>
+              <div class="syn-karaoke-syllables" id="syn-karaoke-syllables"></div>
+            </div>
+          </div>
+
+          <div class="syn-canvas-wrap">
+            <canvas id="synthesia-canvas" width="1260" height="400"></canvas>
+            <div id="syn-floating-banner" class="syn-banner">
+              🎹 Presiona <strong>Do Central (C4)</strong> en tu Piano MIDI o toca <strong>▶ Jugar</strong> para iniciar la cascada
+            </div>
+          </div>
+
+          <!-- Línea de fieltro rojo e impacto luminoso -->
+          <div class="syn-felt-strip"></div>
+
+          <!-- Teclado estilo Synthesia alineado exactamente con las columnas de caída -->
+          <div id="synthesia-keyboard" class="synthesia-keyboard"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js?v=lyrics1"></script>
+</body>
+</html>
