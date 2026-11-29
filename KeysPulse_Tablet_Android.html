@@ -1,0 +1,4051 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090b12" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>KeysPulse — Aprende Piano Desde Cero (Método Chord-First & Roadmap 30 Días)</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg-main: #090b12;
+  --bg-card: #121624;
+  --bg-card-elevated: #181e31;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(0, 242, 254, 0.35);
+
+  --text-main: #f3f6fc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  --cyan: #00f2fe;
+  --cyan-soft: rgba(0, 242, 254, 0.14);
+  --magenta: #ff4d94;
+  --magenta-soft: rgba(255, 77, 148, 0.14);
+  --emerald: #10b981;
+  --emerald-soft: rgba(16, 185, 129, 0.16);
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.15);
+
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 7px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(circle at 15% 0%, #151b32 0%, var(--bg-main) 55%);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ================= MODAL DE ONBOARDING ================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 13, 0.85);
+  backdrop-filter: blur(12px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 18px;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-card {
+  background: linear-gradient(165deg, #161b2e 0%, #0e121f 100%);
+  border: 1px solid rgba(0, 242, 254, 0.25);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(0, 242, 254, 0.1);
+  border-radius: 18px;
+  max-width: 780px;
+  width: 100%;
+  padding: 26px 30px;
+  max-height: 94vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.brand-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  background: var(--cyan-soft);
+  border: 1px solid rgba(0, 242, 254, 0.3);
+  padding: 4px 12px;
+  border-radius: 99px;
+  margin-bottom: 8px;
+}
+
+.modal-header h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--cyan), var(--magenta));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.modal-header p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.onboarding-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.onboarding-step {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.onboarding-step.highlight-step {
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.05);
+}
+
+.step-title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--cyan);
+  color: #061018;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.option-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.option-btn:hover {
+  border-color: rgba(0, 242, 254, 0.4);
+  transform: translateY(-1px);
+}
+
+.option-btn.selected {
+  background: var(--cyan-soft);
+  border-color: var(--cyan);
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.18);
+}
+
+.opt-icon {
+  font-size: 1.2rem;
+}
+
+.opt-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.opt-desc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.step-hint {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.step-hint kbd {
+  background: #262f47;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--cyan);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.mini-finder-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.c4-trigger-btn {
+  position: relative;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  color: #111827;
+  border: none;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 800;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.c4-trigger-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.45);
+}
+
+.c4-status {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--amber);
+}
+
+.c4-status.found {
+  color: var(--emerald);
+  font-weight: 700;
+}
+
+.modal-footer {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+}
+
+.primary-cta-btn {
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: linear-gradient(90deg, var(--cyan), #3b82f6, var(--magenta));
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.96rem;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0, 242, 254, 0.28);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.primary-cta-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+/* ================= BARRA SUPERIOR (HUD) ================= */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 20px;
+  background: rgba(14, 18, 31, 0.92);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  flex-wrap: wrap;
+}
+
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--cyan), var(--magenta));
+  color: #090b12;
+  font-weight: 900;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 16px rgba(0, 242, 254, 0.35);
+}
+
+.brand-name {
+  font-weight: 800;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.version-pill {
+  font-size: 0.65rem;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.brand-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* CRONÓMETRO 30M */
+.routine-hud {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  padding: 5px 10px;
+  border-radius: 12px;
+}
+
+.routine-blocks {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.routine-pill {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.16s ease;
+}
+
+.routine-pill:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+}
+
+.routine-pill.active {
+  background: var(--cyan-soft);
+  border-color: rgba(0, 242, 254, 0.45);
+  color: var(--text-main);
+}
+
+.b-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-dim);
+}
+
+.routine-pill.active .b-dot {
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+}
+
+.b-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  opacity: 0.75;
+}
+
+.timer-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 8px;
+  border-left: 1px solid var(--border-subtle);
+}
+
+.timer-display {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cyan);
+  min-width: 52px;
+  text-align: center;
+}
+
+.icon-btn {
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-btn:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+/* STATS HUD */
+.status-hud {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-chip {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 6px 11px;
+  border-radius: 99px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.input-chip {
+  cursor: pointer;
+  border-color: rgba(0, 242, 254, 0.3);
+}
+
+.input-chip:hover {
+  background: var(--cyan-soft);
+}
+
+/* ================= SUBNAV ================= */
+.subnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 20px;
+  background: rgba(18, 22, 36, 0.75);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.subnav-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.subtab {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  padding: 6px 13px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.subtab:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.subtab.active {
+  background: var(--bg-card-elevated);
+  border-color: rgba(0, 242, 254, 0.35);
+  color: var(--cyan);
+}
+
+.notation-badge {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.notation-badge strong {
+  color: var(--amber);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ================= WORKSPACE & VIEWS ================= */
+.workspace {
+  padding: 14px 20px 26px;
+  max-width: 1560px;
+  margin: 0 auto;
+}
+
+.view-section {
+  display: none;
+}
+
+.view-section.active {
+  display: block;
+}
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  gap: 14px;
+  align-items: start;
+}
+
+.stage-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* ================= PANEL DE MÓDULO ACTIVO ================= */
+.module-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+}
+
+.block-content {
+  display: none;
+}
+
+.block-content.active {
+  display: block;
+}
+
+.module-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.module-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+
+.module-tag.cyan {
+  background: var(--cyan-soft);
+  color: var(--cyan);
+}
+
+.module-tag.amber {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.module-tag.magenta {
+  background: var(--magenta-soft);
+  color: var(--magenta);
+}
+
+.module-tag.emerald {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+.module-header h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.exercise-selector {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.chip-btn {
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  padding: 6px 11px;
+  border-radius: 7px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.chip-btn:hover:not(:disabled) {
+  color: var(--text-main);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.chip-btn.active {
+  background: var(--cyan-soft);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.chip-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* BLOQUE 1: CHECK POSTURAL Y ESCALA 5 DEDOS */
+.posture-check-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle);
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.posture-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.77rem;
+  color: var(--text-muted);
+}
+
+.posture-item input[type="checkbox"] {
+  accent-color: var(--emerald);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.action-pill-btn {
+  background: linear-gradient(90deg, var(--cyan), #38bdf8);
+  color: #06121d;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.action-pill-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.sequence-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.seq-label {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.seq-steps {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.seq-note-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.seq-note-pill.current {
+  background: var(--cyan-soft);
+  border-color: var(--cyan);
+  color: var(--cyan);
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(0, 242, 254, 0.25);
+}
+
+.seq-note-pill.done {
+  background: var(--emerald-soft);
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.evenness-meter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.meter-track {
+  width: 90px;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.meter-track.large {
+  width: 220px;
+  height: 10px;
+}
+
+.meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--emerald), var(--cyan));
+  border-radius: 99px;
+  transition: width 0.25s ease;
+}
+
+/* BLOQUE 2: TRÍADAS E INVERSIONES */
+.chords-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.chord-buttons {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.chord-btn {
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 78px;
+  transition: all 0.15s ease;
+}
+
+.chord-btn strong {
+  font-size: 0.95rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--amber);
+}
+
+.chord-btn span {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.chord-btn.active {
+  background: var(--amber-soft);
+  border-color: var(--amber);
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.2);
+}
+
+.inversion-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.inv-pills {
+  display: flex;
+  gap: 5px;
+}
+
+.inv-btn {
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.inv-btn.active {
+  background: var(--emerald-soft);
+  border-color: var(--emerald);
+  color: var(--emerald);
+  font-weight: 700;
+}
+
+.chord-detail-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.025);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.pivot-badge {
+  font-size: 0.75rem;
+  color: var(--emerald);
+  background: var(--emerald-soft);
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-weight: 600;
+}
+
+/* BLOQUE 3: ESTUDIO DE CANCIÓN & LOOPING */
+.song-selector-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.modern-select, .mini-select {
+  background: var(--bg-card-elevated);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.practice-tools-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  flex-wrap: wrap;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tool-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.loop-counter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--amber);
+  margin-left: 4px;
+}
+
+/* BLOQUE 4: JAM SESSION */
+.jam-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.jam-progression-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.jam-bar {
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: all 0.18s ease;
+}
+
+.jam-bar span {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.jam-bar strong {
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.jam-bar small {
+  font-size: 0.7rem;
+  color: var(--cyan);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.jam-bar.active {
+  border-color: var(--emerald);
+  background: var(--emerald-soft);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.2);
+}
+
+/* ================= VISUALIZADOR DUAL (PENTAGRAMA + PIANO ROLL) ================= */
+.dual-visualizer-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.visualizer-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vis-title {
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-muted);
+}
+
+.Vis-title strong {
+  color: var(--text-main);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 8px var(--emerald);
+}
+
+.vis-toggles {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-toggle {
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  padding: 4px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.mini-toggle.active {
+  border-color: rgba(0, 242, 254, 0.4);
+  color: var(--cyan);
+}
+
+.accuracy-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--amber);
+}
+
+.canvas-wrapper {
+  width: 100%;
+  background: #0b0e18;
+  display: flex;
+  justify-content: center;
+}
+
+#dual-canvas {
+  width: 100%;
+  height: 270px;
+  display: block;
+}
+
+/* ================= TECLADO INTERACTIVO ================= */
+.piano-dock-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px 16px;
+}
+
+.piano-dock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.legend-items {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot-lh, .dot-rh, .dot-pivot, .dot-c4 {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-lh { background: var(--magenta); }
+.dot-rh { background: var(--cyan); }
+.dot-pivot { background: var(--emerald); }
+.dot-c4 { background: var(--amber); }
+
+.piano-keyboard {
+  position: relative;
+  display: flex;
+  height: 195px;
+  user-select: none;
+  background: #07090f;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-x: auto;
+}
+
+.white-key {
+  position: relative;
+  flex: 1;
+  min-width: 44px;
+  height: 100%;
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 90%, #cbd5e1 100%);
+  border: 1px solid #94a3b8;
+  border-radius: 0 0 8px 8px;
+  margin: 0 1.5px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 8px;
+  color: #1e293b;
+  transition: transform 0.05s ease, background 0.1s ease, box-shadow 0.12s ease;
+  z-index: 1;
+}
+
+.white-key:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+}
+
+.white-key.middle-c {
+  border-bottom: 4px solid var(--amber);
+}
+
+.white-key.target-rh {
+  background: linear-gradient(180deg, #e0faff 0%, #67e8f9 100%);
+  box-shadow: inset 0 -6px 0 var(--cyan), 0 0 14px rgba(0, 242, 254, 0.35);
+}
+
+.white-key.target-lh {
+  background: linear-gradient(180deg, #ffe4ef 0%, #f472b6 100%);
+  box-shadow: inset 0 -6px 0 var(--magenta), 0 0 14px rgba(255, 77, 148, 0.35);
+}
+
+.white-key.target-pivot {
+  background: linear-gradient(180deg, #d1fae5 0%, #34d399 100%);
+  box-shadow: inset 0 -6px 0 var(--emerald), 0 0 16px rgba(16, 185, 129, 0.45);
+}
+
+.white-key.active-press {
+  transform: translateY(3px);
+  background: linear-gradient(180deg, var(--cyan) 0%, #0284c7 100%) !important;
+  color: #ffffff;
+  box-shadow: 0 0 22px var(--cyan);
+}
+
+.black-key {
+  position: absolute;
+  top: 6px;
+  width: 28px;
+  height: 116px;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 85%, #020617 100%);
+  border: 1px solid #334155;
+  border-radius: 0 0 6px 6px;
+  z-index: 3;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 7px;
+  color: #cbd5e1;
+  font-size: 0.62rem;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.6);
+  transition: transform 0.05s ease, background 0.1s ease;
+}
+
+.black-key.active-press {
+  transform: translateY(3px);
+  background: linear-gradient(180deg, var(--magenta) 0%, #be185d 100%);
+  box-shadow: 0 0 16px var(--magenta);
+}
+
+.key-finger-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #0f172a;
+  color: var(--cyan);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.white-key.show-finger .key-finger-badge {
+  display: inline-flex;
+}
+
+.key-note-label {
+  font-weight: 800;
+  font-size: 0.74rem;
+  line-height: 1.1;
+}
+
+.key-solfege-label {
+  font-size: 0.66rem;
+  opacity: 0.75;
+  margin-bottom: 3px;
+}
+
+.key-shortcut {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  background: rgba(15, 23, 42, 0.12);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #475569;
+}
+
+.hide-labels .key-note-label,
+.hide-labels .key-solfege-label {
+  opacity: 0;
+}
+
+/* ================= SIDEBAR DERECHA ================= */
+.sidebar-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.side-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 13px 14px;
+}
+
+.side-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 9px;
+}
+
+.pulse-badge {
+  background: var(--cyan-soft);
+  color: var(--cyan);
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+}
+
+.coach-text {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.rhythm-count-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.beat-led {
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  padding: 5px;
+  text-align: center;
+  transition: all 0.1s ease;
+}
+
+.beat-led span {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.beat-led small {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.beat-led.active {
+  background: var(--cyan-soft);
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow: 0 0 12px rgba(0, 242, 254, 0.25);
+}
+
+/* TEMPO & METRÓNOMO */
+.cyan-text {
+  color: var(--cyan);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.modern-slider, .track-vol {
+  width: 100%;
+  accent-color: var(--cyan);
+  cursor: pointer;
+}
+
+.tempo-presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.preset-btn {
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  padding: 5px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.preset-btn.active {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: var(--cyan-soft);
+}
+
+.metro-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.secondary-btn {
+  flex: 1;
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondary-btn.active {
+  background: var(--emerald-soft);
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+/* MIXER */
+.mixer-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.track-row {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.track-mute-btn {
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.track-mute-btn.active {
+  border-color: rgba(16, 185, 129, 0.45);
+  color: var(--emerald);
+  background: var(--emerald-soft);
+}
+
+/* LOGROS */
+.badges-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.badge-item {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 7px 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  opacity: 0.42;
+  filter: grayscale(1);
+  transition: all 0.25s ease;
+}
+
+.badge-item.unlocked {
+  opacity: 1;
+  filter: grayscale(0);
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.b-icon {
+  font-size: 1.15rem;
+}
+
+.badge-item strong {
+  display: block;
+  font-size: 0.72rem;
+}
+
+.badge-item small {
+  display: block;
+  font-size: 0.63rem;
+  color: var(--text-muted);
+}
+
+/* ================= VISTA 2: ROADMAP 30 DÍAS ================= */
+.roadmap-header-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.roadmap-header-card p {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  margin-top: 4px;
+}
+
+.rp-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  margin-bottom: 6px;
+}
+
+.weeks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.week-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+}
+
+.week-card h3 {
+  font-size: 0.98rem;
+  margin-bottom: 10px;
+  color: var(--cyan);
+}
+
+.milestone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.milestone-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.milestone-left {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+}
+
+.milestone-left input {
+  margin-top: 3px;
+  accent-color: var(--emerald);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.milestone-day {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.milestone-desc {
+  font-size: 0.8rem;
+  color: var(--text-main);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+/* ================= VISTA 3: ERGONOMÍA Y TEORÍA ================= */
+.ergo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.ergo-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+}
+
+.ergo-card.full-span {
+  grid-column: 1 / -1;
+}
+
+.ergo-card h3 {
+  font-size: 1.05rem;
+  margin: 4px 0 10px;
+}
+
+.ergo-card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  line-height: 1.45;
+}
+
+.ergo-list {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.83rem;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+.theory-tables-wrap {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 16px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.clean-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.clean-table th, .clean-table td {
+  border: 1px solid var(--border-subtle);
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.clean-table th {
+  background: var(--bg-card-elevated);
+  color: var(--cyan);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.rhythm-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.r-box {
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.r-box strong {
+  color: var(--amber);
+  font-size: 0.88rem;
+}
+
+.r-box span {
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.r-box small {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1120px) {
+  .studio-grid {
+    grid-template-columns: 1fr;
+  }
+  .weeks-grid, .ergo-grid, .theory-tables-wrap {
+    grid-template-columns: 1fr;
+  }
+  .option-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+  <!-- MODAL DE ONBOARDING: "DE CERO A SONAR EN 90 SEGUNDOS" -->
+  <div id="onboarding-modal" class="modal-overlay active">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="brand-badge">🎹 KEYSPULSE · ESTUDIO INTERACTIVO</div>
+        <h1>De Cero a Sonar en <span class="gradient-text">90 Segundos</span></h1>
+        <p>Sin teoría pesada. Configura tu equipo, elige el sonido de tu banda y desbloquea el Do Central.</p>
+      </div>
+
+      <div class="onboarding-steps">
+        <!-- Paso 1: Equipo -->
+        <div class="onboarding-step">
+          <div class="step-title"><span class="step-num">1</span> ¿Con qué vas a tocar hoy?</div>
+          <div class="option-grid" id="onboard-input-options">
+            <button class="option-btn selected" data-input="keyboard">
+              <span class="opt-icon">💻</span>
+              <span class="opt-name">Teclado PC / Pantalla</span>
+              <span class="opt-desc">Usa las teclas A-L / Z-M o haz clic directo</span>
+            </button>
+            <button class="option-btn" data-input="midi">
+              <span class="opt-icon">🔌</span>
+              <span class="opt-name">Teclado USB / MIDI</span>
+              <span class="opt-desc">Detección plug & play en tiempo real</span>
+            </button>
+            <button class="option-btn" data-input="mic">
+              <span class="opt-icon">🎙️</span>
+              <span class="opt-name">Piano Acústico / Mic</span>
+              <span class="opt-desc">Detector de frecuencias por micrófono</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Paso 2: Vibe Musical -->
+        <div class="onboarding-step">
+          <div class="step-title"><span class="step-num">2</span> Elige el estilo de tu primera banda (Backing Track)</div>
+          <div class="option-grid" id="onboard-vibe-options">
+            <button class="option-btn selected" data-vibe="lofi">
+              <span class="opt-icon">🎧</span>
+              <span class="opt-name">Lo-Fi & Chill Beats</span>
+              <span class="opt-desc">Pulso suave a 60 BPM ideal para empezar</span>
+            </button>
+            <button class="option-btn" data-vibe="synthwave">
+              <span class="opt-icon">⚡</span>
+              <span class="opt-name">Indie Pop / Synthwave</span>
+              <span class="opt-desc">Bajos profundos y sintetizadores modernos</span>
+            </button>
+            <button class="option-btn" data-vibe="epic">
+              <span class="opt-icon">🎬</span>
+              <span class="opt-name">Epic Soundtrack</span>
+              <span class="opt-desc">Cuerdas de cine que hacen gigante cada nota</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Paso 3: Prueba de Sonido Instantánea (Do Central C4) -->
+        <div class="onboarding-step highlight-step">
+          <div class="step-title">
+            <span class="step-num">3</span> Misión Cero: Localiza el Do Central (C4 / Do)
+          </div>
+          <p class="step-hint">
+            Mira las teclas negras: solo existen grupos de <strong>2 mellizas</strong> y <strong>3 trillizas</strong>. 
+            Toca la tecla blanca justo a la izquierda del grupo central de 2 teclas negras (o presiona la tecla <kbd>A</kbd> en tu PC).
+          </p>
+          <div class="mini-finder-wrap">
+            <button id="onboarding-c4-btn" class="c4-trigger-btn">
+              <span class="pulse-ring"></span>
+              🎯 Tocar Do Central (C4 / Do) — Tecla [A]
+            </button>
+            <div id="onboarding-c4-status" class="c4-status">Esperando señal de C4 (261.63 Hz)...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="start-app-btn" class="primary-cta-btn">
+          🚀 Entrar al Estudio e Iniciar Reto de 5 Minutos (Semana 1)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRA SUPERIOR (HUD PRINCIPAL) -->
+  <header class="topbar">
+    <div class="brand-area">
+      <div class="logo-mark">KP</div>
+      <div>
+        <div class="brand-name">KeysPulse <span class="version-pill">PROTOTIPO v1.0</span></div>
+        <div class="brand-sub">Método Chord-First · Rutina 30m · Roadmap 30 Días</div>
+      </div>
+    </div>
+
+    <!-- CRONÓMETRO GAMIFICADO DE 30 MINUTOS (4 BLOQUES) -->
+    <div class="routine-hud">
+      <div class="routine-blocks" id="routine-blocks-nav">
+        <button class="routine-pill active" data-block="1" title="Bloque 1: Postura y Escala de 5 Dedos">
+          <span class="b-dot"></span>
+          <span class="b-label">1. Calentamiento</span>
+          <span class="b-time">5m</span>
+        </button>
+        <button class="routine-pill" data-block="2" title="Bloque 2: SmartChords, Inversiones y Paso del Pulgar">
+          <span class="b-dot"></span>
+          <span class="b-label">2. Técnica & Acordes</span>
+          <span class="b-time">10m</span>
+        </button>
+        <button class="routine-pill" data-block="3" title="Bloque 3: Estudio de Canción, Manos Separadas y Looping">
+          <span class="b-dot"></span>
+          <span class="b-label">3. Canción & Loop</span>
+          <span class="b-time">10m</span>
+        </button>
+        <button class="routine-pill" data-block="4" title="Bloque 4: Improvisación con Banda en Vivo">
+          <span class="b-dot"></span>
+          <span class="b-label">4. Jam Session</span>
+          <span class="b-time">5m</span>
+        </button>
+      </div>
+
+      <div class="timer-controls">
+        <div class="timer-display" id="timer-display">05:00</div>
+        <button id="timer-toggle-btn" class="icon-btn" title="Iniciar/Pausar Cronómetro de Bloque">▶</button>
+        <button id="timer-reset-btn" class="icon-btn" title="Reiniciar Bloque">↺</button>
+      </div>
+    </div>
+
+    <!-- ESTADÍSTICAS Y ENTRADA -->
+    <div class="status-hud">
+      <div class="stat-chip streak-chip" title="Racha de días practicados">
+        🔥 <span id="streak-count">1</span> Día
+      </div>
+      <div class="stat-chip xp-chip" title="Puntos de experiencia musical">
+        ⚡ <span id="xp-count">0</span> XP · <span id="user-rank">Rookie</span>
+      </div>
+      <button id="input-mode-btn" class="stat-chip input-chip" title="Cambiar método de entrada o abrir Onboarding">
+        🎹 <span id="active-input-label">Teclado PC</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- NAVEGACIÓN DE VISTAS PRINCIPALES -->
+  <nav class="subnav">
+    <div class="subnav-tabs">
+      <button class="subtab active" data-view="studio">🎛️ Estudio Interactivo (Bloques 1–4)</button>
+      <button class="subtab" data-view="roadmap">🗓️ Roadmap Estructurado de 30 Días</button>
+      <button class="subtab" data-view="ergonomics">🧘 Postura, Ergonomía y Teoría Dual</button>
+    </div>
+    <div class="subnav-right">
+      <span class="notation-badge">Cifrado Dual Activo: <strong>C = Do · D = Re · E = Mi · F = Fa · G = Sol · A = La · B = Si</strong></span>
+    </div>
+  </nav>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="workspace">
+    <!-- VISTA 1: ESTUDIO INTERACTIVO -->
+    <section id="view-studio" class="view-section active">
+      <div class="studio-grid">
+        <!-- COLUMNA IZQUIERDA/CENTRAL: ESCENARIO MUSICAL -->
+        <div class="stage-column">
+
+          <!-- PANEL CONTEXTUAL DEL BLOQUE ACTIVO -->
+          <div class="module-card" id="active-module-panel">
+            <!-- CONTENIDO BLOQUE 1: CALENTAMIENTO Y RETO 5 MINUTOS -->
+            <div class="block-content active" data-block-panel="1">
+              <div class="module-header">
+                <div>
+                  <span class="module-tag cyan">SEMANA 1 · BLOQUE 1 (5 MIN)</span>
+                  <h2>Misión: "Gravedad Cero y las 5 Notas de Control"</h2>
+                </div>
+                <div class="exercise-selector">
+                  <button class="chip-btn active" data-b1-mode="posture">1. Check Corporal</button>
+                  <button class="chip-btn" data-b1-mode="right5">2. Mano Derecha (C4–G4)</button>
+                  <button class="chip-btn" data-b1-mode="left5">3. Mano Izquierda (C3–G3)</button>
+                  <button class="chip-btn" data-b1-mode="boss">4. Boss Fight (Sin etiquetas)</button>
+                </div>
+              </div>
+
+              <!-- Checklist Postural Interactiva -->
+              <div id="b1-posture-box" class="posture-check-bar">
+                <div class="posture-item" id="pcheck-1">
+                  <input type="checkbox" id="chk-elbows" />
+                  <label for="chk-elbows"><strong>1. Codos > 90°:</strong> Antebrazos paralelos al suelo y libres.</label>
+                </div>
+                <div class="posture-item" id="pcheck-2">
+                  <input type="checkbox" id="chk-shoulders" />
+                  <label for="chk-shoulders"><strong>2. Hombros Sueltos:</strong> Sin tensión en trapecios; usa la gravedad.</label>
+                </div>
+                <div class="posture-item" id="pcheck-3">
+                  <input type="checkbox" id="chk-wrists" />
+                  <label for="chk-wrists"><strong>3. Mano Esfera:</strong> Dedos curvos y muñeca amortiguadora.</label>
+                </div>
+                <button id="b1-start-scale-btn" class="action-pill-btn">▶ Iniciar Escala 5 Dedos (60 BPM)</button>
+              </div>
+
+              <!-- Progreso de la secuencia actual -->
+              <div class="sequence-bar">
+                <div class="seq-label">Secuencia Objetivo:</div>
+                <div id="b1-sequence-steps" class="seq-steps"></div>
+                <div class="evenness-meter" title="Mide qué tan uniforme es el ataque y ritmo de tus dedos">
+                  <span>Uniformidad:</span>
+                  <div class="meter-track"><div id="evenness-fill" class="meter-fill" style="width: 88%;"></div></div>
+                  <strong id="evenness-val">88%</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- CONTENIDO BLOQUE 2: TÉCNICA, SMARTCHORDS E INVERSIONES -->
+            <div class="block-content" data-block-panel="2">
+              <div class="module-header">
+                <div>
+                  <span class="module-tag amber">MÉTODO CHORD-FIRST · BLOQUE 2 (10 MIN)</span>
+                  <h2>Las 6 Tríadas Esenciales, Inversiones y Paso del Pulgar</h2>
+                </div>
+                <div class="exercise-selector">
+                  <button class="chip-btn active" data-b2-mode="triads">6 Tríadas Blancas</button>
+                  <button class="chip-btn" data-b2-mode="smart">Conexión SmartChords (Inversiones)</button>
+                  <button class="chip-btn" data-b2-mode="thumb">Paso del Pulgar (Thumb Tuck)</button>
+                  <button class="chip-btn" data-b2-mode="contrary">Movimiento Contrario</button>
+                </div>
+              </div>
+
+              <div class="chords-toolbar" id="b2-triads-Controls">
+                <div class="chord-buttons" id="chord-selector-btns">
+                  <button class="chord-btn active" data-chord="C"><strong>C</strong><span>Do Mayor</span></button>
+                  <button class="chord-btn" data-chord="G"><strong>G</strong><span>Sol Mayor</span></button>
+                  <button class="chord-btn" data-chord="Am"><strong>Am</strong><span>La menor</span></button>
+                  <button class="chord-btn" data-chord="F"><strong>F</strong><span>Fa Mayor</span></button>
+                  <button class="chord-btn" data-chord="Dm"><strong>Dm</strong><span>Re menor</span></button>
+                  <button class="chord-btn" data-chord="Em"><strong>Em</strong><span>Mi menor</span></button>
+                </div>
+
+                <div class="inversion-controls">
+                  <label>Posición / Inversión:</label>
+                  <div class="inv-pills" id="inversion-selector">
+                    <button class="inv-btn active" data-inv="0">Fundamental (1-3-5)</button>
+                    <button class="inv-btn" data-inv="1">1ª Inversión (1-2-5)</button>
+                    <button class="inv-btn" data-inv="2">2ª Inversión (1-3-5)</button>
+                  </div>
+                  <button id="play-selected-chord-btn" class="action-pill-btn">🔊 Escuchar & Marcar en Teclado</button>
+                </div>
+              </div>
+
+              <div id="b2-chord-detail" class="chord-detail-strip">
+                <span id="chord-formula-text"><strong>Do Mayor (C):</strong> Do4 (1) + Mi4 (3) + Sol4 (5) · <em>Sensación luminosa y estable</em></span>
+                <span id="common-note-badge" class="pivot-badge">🟢 Nota Pivote Común: Do4 (No levantes el dedo 1 al ir a Fa Mayor)</span>
+              </div>
+            </div>
+
+            <!-- CONTENIDO BLOQUE 3: ESTUDIO DE CANCIÓN, MANOS SEPARADAS Y LOOPING -->
+            <div class="block-content" data-block-panel="3">
+              <div class="module-header">
+                <div>
+                  <span class="module-tag magenta">ESTUDIO PROFESIONAL · BLOQUE 3 (10 MIN)</span>
+                  <h2>Fragmentación por Compases, Manos Separadas y Modo Bucle</h2>
+                </div>
+                <div class="song-selector-wrap">
+                  <label for="song-select">Canción:</label>
+                  <select id="song-select" class="modern-select">
+                    <option value="ode">🎵 Sem 1: Himno a la Alegría (Beethoven Simplificado - 4/4)</option>
+                    <option value="pop">🔥 Sem 2: Progresión Pop Universal (C - G - Am - F Inversión)</option>
+                    <option value="greensleeves">🌿 Sem 3: Greensleeves (Vals en 3/4 · Lectura Dual)</option>
+                    <option value="liveband">⚡ Sem 4: Desafío Final "Sunset Pulse" (Arpegios + Banda)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="practice-tools-bar">
+                <div class="tool-group">
+                  <span class="tool-label">Manos:</span>
+                  <button class="chip-btn" data-hand="left">🤚 Izquierda (Fa)</button>
+                  <button class="chip-btn" data-hand="right">✋ Derecha (Sol)</button>
+                  <button class="chip-btn active" data-hand="both">🙌 Ambas Manos</button>
+                </div>
+
+                <div class="tool-group">
+                  <span class="tool-label">Modo Bucle (Looping):</span>
+                  <button class="chip-btn active" data-loop="all">Todo</button>
+                  <button class="chip-btn" data-loop="m12">🔁 Compases 1–2</button>
+                  <button class="chip-btn" data-loop="m34">🔁 Compases 3–4</button>
+                  <span class="loop-counter">Bucle: <strong id="loop-rep-count">0</strong>/20</span>
+                </div>
+
+                <div class="tool-group">
+                  <button id="song-play-btn" class="action-pill-btn">▶ Reproducir Guía Interactiva</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- CONTENIDO BLOQUE 4: JAM SESSION LIBRE -->
+            <div class="block-content" data-block-panel="4">
+              <div class="module-header">
+                <div>
+                  <span class="module-tag emerald">LIVE BAND · BLOQUE 4 (5 MIN)</span>
+                  <h2>Jam Session Libre sobre Progresión C → G → Am → F</h2>
+                </div>
+                <div class="jam-controls">
+                  <button id="jam-toggle-btn" class="action-pill-btn">🔥 Lanzar Banda en Vivo (C - G - Am - F)</button>
+                  <button id="jam-record-btn" class="chip-btn">⏺ Grabar Mi Impro</button>
+                  <button id="jam-replay-btn" class="chip-btn" disabled>▶ Escuchar Grabación</button>
+                </div>
+              </div>
+              <div class="jam-progression-strip" id="jam-progression-strip">
+                <div class="jam-bar active" data-jambar="0"><span>Compás 1</span><strong>C (Do Mayor)</strong><small>Bajo: C3 · Notas: C-D-E-G-A</small></div>
+                <div class="jam-bar" data-jambar="1"><span>Compás 2</span><strong>G (Sol Mayor)</strong><small>Bajo: G2 · Notas: G-A-B-D-E</small></div>
+                <div class="jam-bar" data-jambar="2"><span>Compás 3</span><strong>Am (La menor)</strong><small>Bajo: A2 · Notas: A-C-D-E-G</small></div>
+                <div class="jam-bar" data-jambar="3"><span>Compás 4</span><strong>F (Fa Mayor)</strong><small>Bajo: F2 · Notas: F-G-A-C-D</small></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ESCENARIO DE VISUALIZACIÓN DUAL (GRAN PENTAGRAMA + PIANO ROLL) -->
+          <div class="dual-visualizer-card">
+            <div class="visualizer-topbar">
+              <div class="vis-title">
+                <span class="live-dot"></span>
+                <strong>VISUALIZACIÓN DUAL SINCRONIZADA:</strong> Gran Pentagrama (Sol/Fa) + Piano Roll
+              </div>
+              <div class="vis-toggles">
+                <button id="toggle-mnemonic-btn" class="mini-toggle active" title="Muestra reglas mnemotécnicas FACE y líneas en el pentagrama">
+                  🎼 Guía FACE / Claves: ON
+                </button>
+                <button id="toggle-labels-btn" class="mini-toggle active" title="Muestra u oculta los nombres C/Do en las teclas">
+                  🏷️ Etiquetas C/Do: ON
+                </button>
+                <div id="accuracy-feedback" class="accuracy-pill">Toca cualquier tecla para empezar</div>
+              </div>
+            </div>
+
+            <div class="canvas-wrapper">
+              <canvas id="dual-canvas" width="920" height="270"></canvas>
+            </div>
+          </div>
+
+          <!-- TECLADO INTERACTIVO (C3 A E5) -->
+          <div class="piano-dock-card">
+            <div class="piano-dock-header">
+              <div class="legend-items">
+                <span class="leg-item"><i class="dot-lh"></i> Mano Izquierda (Clave de Fa · Teclas Z–M)</span>
+                <span class="leg-item"><i class="dot-rh"></i> Mano Derecha (Clave de Sol · Teclas A–L / W–P)</span>
+                <span class="leg-item"><i class="dot-pivot"></i> Nota Común / Pivote (Inversión)</span>
+                <span class="leg-item"><i class="dot-c4"></i> ★ Do Central (C4)</span>
+              </div>
+              <div class="sustain-control">
+                <label><input type="checkbox" id="sustain-toggle" checked /> Pedal Sustain Suave (Legato)</label>
+              </div>
+            </div>
+
+            <div id="piano-keyboard" class="piano-keyboard" aria-label="Teclado de piano interactivo">
+              <!-- Generado dinámicamente por app.js (C3 a E5) -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- COLUMNA DERECHA: COACH IA, METRÓNOMO, MEZCLADOR DE BANDA Y LOGROS -->
+        <aside class="sidebar-column">
+          <!-- COACH IA Y CONTEO EN VOZ ALTA -->
+          <div class="side-card coach-card">
+            <div class="side-card-header">
+              <span>🤖 COACH PEDAGÓGICO EN VIVO</span>
+              <span class="pulse-badge" id="voice-count-badge">Pulso: 1 - 2 - 3 - 4</span>
+            </div>
+            <p id="coach-message" class="coach-text">
+              ¡Bienvenido al Día 1! Relaja los hombros, ubica el grupo de <strong>2 teclas negras</strong> en el centro y coloca el pulgar derecho (Dedo 1) sobre <strong>C4 (Do Central)</strong>.
+            </p>
+            <div class="rhythm-count-strip" id="beat-leds">
+              <div class="beat-led active" data-beat="1"><span>1</span><small>Uno</small></div>
+              <div class="beat-led" data-beat="2"><span>2</span><small>Dos</small></div>
+              <div class="beat-led" data-beat="3"><span>3</span><small>Tres</small></div>
+              <div class="beat-led" data-beat="4"><span>4</span><small>Cuatro</small></div>
+            </div>
+          </div>
+
+          <!-- CONTROL DE TEMPO Y METRÓNOMO -->
+          <div class="side-card tempo-card">
+            <div class="side-card-header">
+              <span>⏱️ METRÓNOMO & CONTROL DE TEMPO</span>
+              <strong id="bpm-label" class="cyan-text">60 BPM</strong>
+            </div>
+            <input type="range" id="bpm-slider" min="40" max="130" value="60" class="modern-slider" />
+            <div class="tempo-presets">
+              <button class="preset-btn active" data-bpm="60">🐢 60% (60 BPM)</button>
+              <button class="preset-btn" data-bpm="80">🚶 80% (80 BPM)</button>
+              <button class="preset-btn" data-bpm="100">🔥 100% (100 BPM)</button>
+            </div>
+            <div class="metro-actions">
+              <button id="metronome-toggle-btn" class="secondary-btn">🔔 Activar Metrónomo Sonoro</button>
+              <select id="meter-select" class="mini-select" title="Cambiar métrica de compás">
+                <option value="4">Compás 4/4</option>
+                <option value="3">Compás 3/4 (Vals)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- MEZCLADOR MULTIPISTA (BACKING TRACKS) -->
+          <div class="side-card mixer-card">
+            <div class="side-card-header">
+              <span>🎚️ MEZCLADOR DE BANDA (BACKING TRACK)</span>
+              <select id="band-style-select" class="mini-select">
+                <option value="lofi">🎧 Lo-Fi Chill</option>
+                <option value="synthwave">⚡ Synthwave</option>
+                <option value="epic">🎬 Epic Strings</option>
+              </select>
+            </div>
+
+            <div class="mixer-tracks">
+              <div class="track-row">
+                <button class="track-mute-btn active" data-track="drums">🥁 Batería</button>
+                <input type="range" class="track-vol" data-track-vol="drums" min="0" max="100" value="75" />
+              </div>
+              <div class="track-row">
+                <button class="track-mute-btn active" data-track="bass">🎸 Bajo</button>
+                <input type="range" class="track-vol" data-track-vol="bass" min="0" max="100" value="80" />
+              </div>
+              <div class="track-row">
+                <button class="track-mute-btn active" data-track="pad">🎹 Pad / Cuerdas</button>
+                <input type="range" class="track-vol" data-track-vol="pad" min="0" max="100" value="65" />
+              </div>
+              <div class="track-row">
+                <button class="track-mute-btn active" data-track="guide">🔊 Piano Guía</button>
+                <input type="range" class="track-vol" data-track-vol="guide" min="0" max="100" value="85" />
+              </div>
+            </div>
+          </div>
+
+          <!-- MICRO-LOGROS DESBLOQUEADOS -->
+          <div class="side-card achievements-card">
+            <div class="side-card-header">
+              <span>🏆 MICRO-LOGROS DE LA SEMANA</span>
+              <span id="badges-count">1 / 6</span>
+            </div>
+            <div class="badges-grid" id="achievements-grid">
+              <div class="badge-item unlocked" data-badge="c4">
+                <span class="b-icon">🎯</span>
+                <div><strong>Punto Cero</strong><small>Do Central (C4) localizado</small></div>
+              </div>
+              <div class="badge-item" data-badge="posture">
+                <span class="b-icon">🧘</span>
+                <div><strong>Piloto Ergonómico</strong><small>Check postural completado</small></div>
+              </div>
+              <div class="badge-item" data-badge="fivefingers">
+                <span class="b-icon">🖐️</span>
+                <div><strong>Control de 5 Notas</strong><small>Escala C-D-E-F-G completada</small></div>
+              </div>
+              <div class="badge-item" data-badge="chords">
+                <span class="b-icon">🎹</span>
+                <div><strong>Arquitecto Pop</strong><small>Probar las 6 tríadas blancas</small></div>
+              </div>
+              <div class="badge-item" data-badge="loop">
+                <span class="b-icon">🔁</span>
+                <div><strong>Maestro del Bucle</strong><small>Practicar con canción o loop</small></div>
+              </div>
+              <div class="badge-item" data-badge="jam">
+                <span class="b-icon">🎸</span>
+                <div><strong>Live Band Rockstar</strong><small>Improvisar en Jam Session</small></div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VISTA 2: ROADMAP ESTRUCTURADO DE 30 DÍAS -->
+    <section id="view-roadmap" class="view-section">
+      <div class="roadmap-header-card">
+        <div>
+          <span class="module-tag cyan">PLAN DE ENTRENAMIENTO GUIADO</span>
+          <h2>Roadmap Estructurado de 30 Días (4 Semanas)</h2>
+          <p>Marca cada bloque completado para guardar tu avance y cargar sus ejercicios directamente en el Estudio Interactivo.</p>
+        </div>
+        <div class="roadmap-progress-box">
+          <div class="rp-top">
+            <span>Progreso Total del Mes</span>
+            <strong id="roadmap-pct">7% (1 / 15 Hitos)</strong>
+          </div>
+          <div class="meter-track large"><div id="roadmap-bar-fill" class="meter-fill" style="width: 7%;"></div></div>
+        </div>
+      </div>
+
+      <div class="weeks-grid" id="roadmap-weeks-container">
+        <!-- Renderizado dinámico por app.js con las 4 semanas y 30 días -->
+      </div>
+    </section>
+
+    <!-- VISTA 3: POSTURA, ERGONOMÍA Y LECTURA DUAL -->
+    <section id="view-ergonomics" class="view-section">
+      <div class="ergo-grid">
+        <div class="ergo-card">
+          <span class="module-tag cyan">FUNDAMENTOS & ELECCIÓN DE INSTRUMENTO</span>
+          <h3>Acústico vs. Digital y Expectativas Reales</h3>
+          <p>El progreso pianístico depende de la frecuencia del estímulo neurológico: <strong>20 a 30 minutos diarios</strong> superan ampliamente a una sesión aislada de 3 horas el fin de semana.</p>
+          <ul class="ergo-list">
+            <li><strong>Teclas Contrapesadas (Weighted/Hammer Action):</strong> Indispensables para controlar la dinámica desde <em>piano</em> (suave) hasta <em>forte</em> (intenso) usando el peso del brazo.</li>
+            <li><strong>88 vs 61 Teclas:</strong> 88 teclas es el estándar definitivo; un teclado de 61 teclas con sensibilidad al tacto y salida USB/MIDI + auriculares es totalmente funcional para tus primeros meses.</li>
+            <li><strong>Hitos Reales:</strong> 1 Semana (Postura + Acompañamiento Pop básico) · 1 Mes (6 Tríadas blancas + Inversiones fluidas + Melodías a dos manos) · 3 Meses (Coordinación asimétrica + Lectura de nivel inicial a tempo).</li>
+          </ul>
+        </div>
+
+        <div class="ergo-card">
+          <span class="module-tag emerald">ALINEACIÓN ANATÓMICA CADENA POR CADENA</span>
+          <h3>Las 5 Reglas de Oro de la Ergonomía</h3>
+          <ul class="ergo-list">
+            <li><strong>1. Ajuste del Asiento:</strong> Banqueta a una altura donde tus antebrazos queden paralelos al suelo y los codos ligeramente por delante del torso (>90°).</li>
+            <li><strong>2. Eje Espinal:</strong> Espalda erguida sin rigidez, apoyando el peso sobre los isquiones.</li>
+            <li><strong>3. Hombros y Gravedad:</strong> Hombros siempre abajo y sueltos. Deja caer el peso del brazo en la tecla en lugar de apretar con fuerza bruta.</li>
+            <li><strong>4. Mano en Esfera Suave:</strong> Dedos curvos atacando con la yema carnosa (nunca uñas planas) y el pulgar apoyado sobre su borde lateral externo.</li>
+            <li><strong>5. Muñeca Amortiguadora:</strong> Elástica y nivelada con el teclado, absorbiendo el impacto con micro-movimientos suaves.</li>
+          </ul>
+        </div>
+
+        <div class="ergo-card full-span">
+          <span class="module-tag amber">SISTEMA DE LECTURA DUAL Y DURACIÓN RÍTMICA</span>
+          <h3>Cifrado Anglosajón, Gran Pentagrama y Conteo en Voz Alta</h3>
+          <div class="theory-tables-wrap">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Cifrado Anglosajón</th>
+                  <th>C</th>
+                  <th>D</th>
+                  <th>E</th>
+                  <th>F</th>
+                  <th>G</th>
+                  <th>A</th>
+                  <th>B</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Nota Tradicional</strong></td>
+                  <td>Do</td>
+                  <td>Re</td>
+                  <td>Mi</td>
+                  <td>Fa</td>
+                  <td>Sol</td>
+                  <td>La</td>
+                  <td>Si</td>
+                </tr>
+                <tr>
+                  <td><strong>Tríada Diatónica en Do Mayor</strong></td>
+                  <td>C (Mayor)</td>
+                  <td>Dm (menor)</td>
+                  <td>Em (menor)</td>
+                  <td>F (Mayor)</td>
+                  <td>G (Mayor)</td>
+                  <td>Am (menor)</td>
+                  <td>B° (dism)</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="rhythm-cards">
+              <div class="r-box"><strong>𝅝 Redonda</strong><span>4 tiempos</span><small>"Uno, dos, tres, cuatro"</small></div>
+              <div class="r-box"><strong>𝅗𝅥 Blanca</strong><span>2 tiempos</span><small>"Uno, dos"</small></div>
+              <div class="r-box"><strong>♩ Negra</strong><span>1 tiempo</span><small>"Uno"</small></div>
+              <div class="r-box"><strong>♪ Corchea</strong><span>1/2 tiempo</span><small>"Uno y"</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+/**
+ * KeysPulse — Motor Pedagógico, Sintetizador Web Audio, Visualizador Dual y Roadmap 30 Días
+ */
+
+// ==================== DEFINICIÓN DE NOTAS (C3 a E5) ====================
+const NOTES_DATA = [
+  // Octava 3 (Mano Izquierda - Clave de Fa)
+  { id: 'C3', midi: 48, freq: 130.81, name: 'C3', solfege: 'Do', isBlack: false, key: 'z', hand: 'lh', staffPos: -7 },
+  { id: 'C#3', midi: 49, freq: 138.59, name: 'C#3', solfege: 'Do#', isBlack: true, key: '', hand: 'lh', staffPos: -7 },
+  { id: 'D3', midi: 50, freq: 146.83, name: 'D3', solfege: 'Re', isBlack: false, key: 'x', hand: 'lh', staffPos: -6 },
+  { id: 'D#3', midi: 51, freq: 155.56, name: 'D#3', solfege: 'Re#', isBlack: true, key: '', hand: 'lh', staffPos: -6 },
+  { id: 'E3', midi: 52, freq: 164.81, name: 'E3', solfege: 'Mi', isBlack: false, key: 'c', hand: 'lh', staffPos: -5 },
+  { id: 'F3', midi: 53, freq: 174.61, name: 'F3', solfege: 'Fa', isBlack: false, key: 'v', hand: 'lh', staffPos: -4 },
+  { id: 'F#3', midi: 54, freq: 185.00, name: 'F#3', solfege: 'Fa#', isBlack: true, key: '', hand: 'lh', staffPos: -4 },
+  { id: 'G3', midi: 55, freq: 196.00, name: 'G3', solfege: 'Sol', isBlack: false, key: 'b', hand: 'lh', staffPos: -3 },
+  { id: 'G#3', midi: 56, freq: 207.65, name: 'G#3', solfege: 'Sol#', isBlack: true, key: '', hand: 'lh', staffPos: -3 },
+  { id: 'A3', midi: 57, freq: 220.00, name: 'A3', solfege: 'La', isBlack: false, key: 'n', hand: 'lh', staffPos: -2 },
+  { id: 'A#3', midi: 58, freq: 233.08, name: 'A#3', solfege: 'La#', isBlack: true, key: '', hand: 'lh', staffPos: -2 },
+  { id: 'B3', midi: 59, freq: 246.94, name: 'B3', solfege: 'Si', isBlack: false, key: 'm', hand: 'lh', staffPos: -1 },
+
+  // Octava 4 (Do Central y Mano Derecha - Clave de Sol)
+  { id: 'C4', midi: 60, freq: 261.63, name: 'C4', solfege: 'Do', isBlack: false, key: 'a', hand: 'rh', staffPos: 0, isMiddleC: true },
+  { id: 'C#4', midi: 61, freq: 277.18, name: 'C#4', solfege: 'Do#', isBlack: true, key: 'w', hand: 'rh', staffPos: 0 },
+  { id: 'D4', midi: 62, freq: 293.66, name: 'D4', solfege: 'Re', isBlack: false, key: 's', hand: 'rh', staffPos: 1 },
+  { id: 'D#4', midi: 63, freq: 311.13, name: 'D#4', solfege: 'Re#', isBlack: true, key: 'e', hand: 'rh', staffPos: 1 },
+  { id: 'E4', midi: 64, freq: 329.63, name: 'E4', solfege: 'Mi', isBlack: false, key: 'd', hand: 'rh', staffPos: 2 },
+  { id: 'F4', midi: 65, freq: 349.23, name: 'F4', solfege: 'Fa', isBlack: false, key: 'f', hand: 'rh', staffPos: 3 },
+  { id: 'F#4', midi: 66, freq: 369.99, name: 'F#4', solfege: 'Fa#', isBlack: true, key: 't', hand: 'rh', staffPos: 3 },
+  { id: 'G4', midi: 67, freq: 392.00, name: 'G4', solfege: 'Sol', isBlack: false, key: 'g', hand: 'rh', staffPos: 4 },
+  { id: 'G#4', midi: 68, freq: 415.30, name: 'G#4', solfege: 'Sol#', isBlack: true, key: 'y', hand: 'rh', staffPos: 4 },
+  { id: 'A4', midi: 69, freq: 440.00, name: 'A4', solfege: 'La', isBlack: false, key: 'h', hand: 'rh', staffPos: 5 },
+  { id: 'A#4', midi: 70, freq: 466.16, name: 'A#4', solfege: 'La#', isBlack: true, key: 'u', hand: 'rh', staffPos: 5 },
+  { id: 'B4', midi: 71, freq: 493.88, name: 'B4', solfege: 'Si', isBlack: false, key: 'j', hand: 'rh', staffPos: 6 },
+
+  // Octava 5 superior
+  { id: 'C5', midi: 72, freq: 523.25, name: 'C5', solfege: 'Do', isBlack: false, key: 'k', hand: 'rh', staffPos: 7 },
+  { id: 'C#5', midi: 73, freq: 554.37, name: 'C#5', solfege: 'Do#', isBlack: true, key: 'o', hand: 'rh', staffPos: 7 },
+  { id: 'D5', midi: 74, freq: 587.33, name: 'D5', solfege: 'Re', isBlack: false, key: 'l', hand: 'rh', staffPos: 8 },
+  { id: 'D#5', midi: 75, freq: 622.25, name: 'D#5', solfege: 'Re#', isBlack: true, key: 'p', hand: 'rh', staffPos: 8 },
+  { id: 'E5', midi: 76, freq: 659.25, name: 'E5', solfege: 'Mi', isBlack: false, key: ';', hand: 'rh', staffPos: 9 }
+];
+
+const NOTE_BY_ID = {};
+const NOTE_BY_KEY = {};
+const NOTE_BY_MIDI = {};
+NOTES_DATA.forEach((n) => {
+  NOTE_BY_ID[n.id] = n;
+  if (n.key) NOTE_BY_KEY[n.key] = n;
+  NOTE_BY_MIDI[n.midi] = n;
+});
+
+// ==================== LAS 6 TRÍADAS ESENCIALES E INVERSIONES ====================
+const TRIADS_DB = {
+  C: {
+    title: 'Do Mayor (C)',
+    feeling: 'Sensación luminosa y estable (Tónica I)',
+    bass: 'C3',
+    inversions: [
+      { label: 'Fundamental (1-3-5)', notes: ['C4', 'E4', 'G4'], fingers: [1, 3, 5], pivot: 'C4', pivotTip: 'Comparte Do4 con Fa Mayor y La menor' },
+      { label: '1ª Inversión (1-2-5)', notes: ['E4', 'G4', 'C5'], fingers: [1, 2, 5], pivot: 'E4', pivotTip: 'Comparte Mi4 y Sol4 con Mi menor' },
+      { label: '2ª Inversión (1-3-5)', notes: ['G3', 'C4', 'E4'], fingers: [1, 3, 5], pivot: 'G3', pivotTip: 'Comparte Sol3 con Sol Mayor fundamental' }
+    ]
+  },
+  G: {
+    title: 'Sol Mayor (G)',
+    feeling: 'Sensación abierta y brillante (Dominante V)',
+    bass: 'G3',
+    inversions: [
+      { label: 'Fundamental (1-3-5)', notes: ['G3', 'B3', 'D4'], fingers: [1, 3, 5], pivot: 'G3', pivotTip: 'Comparte Sol con Do Mayor' },
+      { label: '1ª Inversión (1-2-5)', notes: ['B3', 'D4', 'G4'], fingers: [1, 2, 5], pivot: 'G4', pivotTip: 'Transición directa desde Do Mayor manteniendo Sol4 (Dedo 5)' },
+      { label: '2ª Inversión (1-3-5)', notes: ['D4', 'G4', 'B4'], fingers: [1, 3, 5], pivot: 'D4', pivotTip: 'Comparte Re4 con Re menor' }
+    ]
+  },
+  Am: {
+    title: 'La menor (Am)',
+    feeling: 'Sensación melancólica y reflexiva (Relativo vi)',
+    bass: 'A3',
+    inversions: [
+      { label: 'Fundamental (1-3-5)', notes: ['A3', 'C4', 'E4'], fingers: [1, 3, 5], pivot: 'C4', pivotTip: 'Comparte Do4 y Mi4 con Do Mayor (solo mueve un dedo)' },
+      { label: '1ª Inversión (1-2-5)', notes: ['C4', 'E4', 'A4'], fingers: [1, 2, 5], pivot: 'C4', pivotTip: 'Desde Do Mayor (C4-E4-G4), solo sube Sol4 a La4' },
+      { label: '2ª Inversión (1-3-5)', notes: ['E4', 'A4', 'C5'], fingers: [1, 3, 5], pivot: 'E4', pivotTip: 'Conecta limpio con Fa Mayor' }
+    ]
+  },
+  F: {
+    title: 'Fa Mayor (F)',
+    feeling: 'Sensación cálida y expansiva (Subdominante IV)',
+    bass: 'F3',
+    inversions: [
+      { label: 'Fundamental (1-3-5)', notes: ['F4', 'A4', 'C5'], fingers: [1, 3, 5], pivot: 'C5', pivotTip: 'Comparte Fa y La con Re menor' },
+      { label: '1ª Inversión (1-2-5)', notes: ['A3', 'C4', 'F4'], fingers: [1, 2, 5], pivot: 'C4', pivotTip: 'Desde La menor (A3-C4-E4), solo sube Mi4 a Fa4' },
+      { label: '2ª Inversión (1-3-5)', notes: ['C4', 'F4', 'A4'], fingers: [1, 3, 5], pivot: 'C4', pivotTip: '¡Favorita! Desde Do Mayor (C4-E4-G4) mantienes el pulgar en C4' }
+    ]
+  },
+  Dm: {
+    title: 'Re menor (Dm)',
+    feeling: 'Sensación seria y cinemática (Supertonica ii)',
+    bass: 'D3',
+    inversions: [
+      { label: 'Fundamental (1-3-5)', notes: ['D4', 'F4', 'A4'], fingers: [1, 3, 5], pivot: 'F4', pivotTip: 'Comparte Fa4 y La4 con Fa Mayor' },
+      { label: '1ª Inversión (1-2-5)', notes: ['F4', 'A4', 'D5'], fingers: [1, 2, 5], pivot: 'F4', pivotTip: 'Excelente enlace hacia Sol Mayor' },
+      { label: '2ª Inversión (1-3-5)', notes: ['A3', 'D4', 'F4'], fingers: [1, 3, 5], pivot: 'A3', pivotTip: 'Comparte La3 con La menor' }
+    ]
+  },
+  Em: {
+    title: 'Mi menor (Em)',
+    feeling: 'Sensación introspectiva y nocturna (Mediante iii)',
+    bass: 'E3',
+    inversions: [
+      { label: 'Fundamental (1-3-5)', notes: ['E4', 'G4', 'B4'], fingers: [1, 3, 5], pivot: 'E4', pivotTip: 'Comparte Mi4 y Sol4 con Do Mayor' },
+      { label: '1ª Inversión (1-2-5)', notes: ['G3', 'B3', 'E4'], fingers: [1, 2, 5], pivot: 'G3', pivotTip: 'Desde Do Mayor solo baja Do4 a Si3' },
+      { label: '2ª Inversión (1-3-5)', notes: ['B3', 'E4', 'G4'], fingers: [1, 3, 5], pivot: 'G4', pivotTip: 'Comparte Si3 y Sol4 con Sol Mayor' }
+    ]
+  }
+};
+
+// ==================== REPERTORIO DE CANCIONES (BLOQUE 3) ====================
+const SONGS_DB = {
+  ode: {
+    title: 'Himno a la Alegría (Semana 1 - Graduación)',
+    meter: 4,
+    defaultBpm: 72,
+    steps: [
+      // Compás 1
+      { measure: 1, beat: 1, rh: { note: 'E4', finger: 3 }, lh: { note: 'C3', finger: 5 }, label: 'C (Do)' },
+      { measure: 1, beat: 2, rh: { note: 'E4', finger: 3 }, lh: null, label: 'C' },
+      { measure: 1, beat: 3, rh: { note: 'F4', finger: 4 }, lh: null, label: 'C' },
+      { measure: 1, beat: 4, rh: { note: 'G4', finger: 5 }, lh: null, label: 'C' },
+      // Compás 2
+      { measure: 2, beat: 1, rh: { note: 'G4', finger: 5 }, lh: { note: 'G3', finger: 1 }, label: 'G (Sol)' },
+      { measure: 2, beat: 2, rh: { note: 'F4', finger: 4 }, lh: null, label: 'G' },
+      { measure: 2, beat: 3, rh: { note: 'E4', finger: 3 }, lh: null, label: 'G' },
+      { measure: 2, beat: 4, rh: { note: 'D4', finger: 2 }, lh: null, label: 'G' },
+      // Compás 3
+      { measure: 3, beat: 1, rh: { note: 'C4', finger: 1 }, lh: { note: 'A3', finger: 2 }, label: 'Am (Lam)' },
+      { measure: 3, beat: 2, rh: { note: 'C4', finger: 1 }, lh: null, label: 'Am' },
+      { measure: 3, beat: 3, rh: { note: 'D4', finger: 2 }, lh: null, label: 'Am' },
+      { measure: 3, beat: 4, rh: { note: 'E4', finger: 3 }, lh: null, label: 'Am' },
+      // Compás 4
+      { measure: 4, beat: 1, rh: { note: 'E4', finger: 3 }, lh: { note: 'F3', finger: 4 }, label: 'F → G' },
+      { measure: 4, beat: 2, rh: { note: 'D4', finger: 2 }, lh: { note: 'G3', finger: 1 }, label: 'G' },
+      { measure: 4, beat: 3, rh: { note: 'D4', finger: 2 }, lh: null, label: 'G' },
+      { measure: 4, beat: 4, rh: { note: 'C4', finger: 1 }, lh: { note: 'C3', finger: 5 }, label: 'C Final' }
+    ]
+  },
+  pop: {
+    title: 'Progresión Pop Universal (C - G - Am - F con Inversiones)',
+    meter: 4,
+    defaultBpm: 76,
+    steps: [
+      { measure: 1, beat: 1, rh: { note: 'C4', finger: 1 }, lh: { note: 'C3', finger: 5 }, label: 'C (Do)' },
+      { measure: 1, beat: 2, rh: { note: 'E4', finger: 3 }, lh: null, label: 'C' },
+      { measure: 1, beat: 3, rh: { note: 'G4', finger: 5 }, lh: null, label: 'C' },
+      { measure: 1, beat: 4, rh: { note: 'E4', finger: 3 }, lh: null, label: 'C' },
+
+      { measure: 2, beat: 1, rh: { note: 'B3', finger: 1 }, lh: { note: 'G3', finger: 1 }, label: 'G (1ª Inv)' },
+      { measure: 2, beat: 2, rh: { note: 'D4', finger: 2 }, lh: null, label: 'G' },
+      { measure: 2, beat: 3, rh: { note: 'G4', finger: 5 }, lh: null, label: 'G (Pivote Sol)' },
+      { measure: 2, beat: 4, rh: { note: 'D4', finger: 2 }, lh: null, label: 'G' },
+
+      { measure: 3, beat: 1, rh: { note: 'C4', finger: 1 }, lh: { note: 'A3', finger: 2 }, label: 'Am (1ª Inv)' },
+      { measure: 3, beat: 2, rh: { note: 'E4', finger: 2 }, lh: null, label: 'Am' },
+      { measure: 3, beat: 3, rh: { note: 'A4', finger: 5 }, lh: null, label: 'Am' },
+      { measure: 3, beat: 4, rh: { note: 'E4', finger: 2 }, lh: null, label: 'Am' },
+
+      { measure: 4, beat: 1, rh: { note: 'C4', finger: 1 }, lh: { note: 'F3', finger: 4 }, label: 'F (2ª Inv)' },
+      { measure: 4, beat: 2, rh: { note: 'F4', finger: 3 }, lh: null, label: 'F (Pivote Do)' },
+      { measure: 4, beat: 3, rh: { note: 'A4', finger: 5 }, lh: null, label: 'F' },
+      { measure: 4, beat: 4, rh: { note: 'F4', finger: 3 }, lh: null, label: 'F' }
+    ]
+  },
+  greensleeves: {
+    title: 'Greensleeves (Vals 3/4 - Semana 3)',
+    meter: 3,
+    defaultBpm: 68,
+    steps: [
+      { measure: 1, beat: 1, rh: { note: 'A4', finger: 4 }, lh: { note: 'A3', finger: 2 }, label: 'Am (1-2-3)' },
+      { measure: 1, beat: 2, rh: { note: 'C5', finger: 5 }, lh: { note: 'E3', finger: 5 }, label: 'Am' },
+      { measure: 1, beat: 3, rh: { note: 'D5', finger: 5 }, lh: null, label: 'Am' },
+
+      { measure: 2, beat: 1, rh: { note: 'E5', finger: 5 }, lh: { note: 'C3', finger: 5 }, label: 'C (1-2-3)' },
+      { measure: 2, beat: 2, rh: { note: 'D5', finger: 4 }, lh: { note: 'G3', finger: 1 }, label: 'C' },
+      { measure: 2, beat: 3, rh: { note: 'C5', finger: 3 }, lh: null, label: 'C' },
+
+      { measure: 3, beat: 1, rh: { note: 'B4', finger: 2 }, lh: { note: 'G3', finger: 1 }, label: 'G (1-2-3)' },
+      { measure: 3, beat: 2, rh: { note: 'G4', finger: 1 }, lh: { note: 'D3', finger: 4 }, label: 'G' },
+      { measure: 3, beat: 3, rh: { note: 'A4', finger: 2 }, lh: null, label: 'G' },
+
+      { measure: 4, beat: 1, rh: { note: 'B4', finger: 3 }, lh: { note: 'E3', finger: 5 }, label: 'Em → Am' },
+      { measure: 4, beat: 2, rh: { note: 'A4', finger: 2 }, lh: { note: 'A3', finger: 2 }, label: 'Am' },
+      { measure: 4, beat: 3, rh: { note: 'A4', finger: 2 }, lh: null, label: 'Am' }
+    ]
+  },
+  liveband: {
+    title: 'Sunset Pulse (Desafío Semana 4 - Arpegios & Live Band)',
+    meter: 4,
+    defaultBpm: 88,
+    steps: [
+      { measure: 1, beat: 1, rh: { note: 'C4', finger: 1 }, lh: { note: 'C3', finger: 5 }, label: 'C Arpegio' },
+      { measure: 1, beat: 2, rh: { note: 'E4', finger: 2 }, lh: { note: 'G3', finger: 1 }, label: 'C' },
+      { measure: 1, beat: 3, rh: { note: 'G4', finger: 3 }, lh: null, label: 'C' },
+      { measure: 1, beat: 4, rh: { note: 'C5', finger: 5 }, lh: null, label: 'C 8va' },
+
+      { measure: 2, beat: 1, rh: { note: 'B4', finger: 5 }, lh: { note: 'G3', finger: 1 }, label: 'G Groove' },
+      { measure: 2, beat: 2, rh: { note: 'G4', finger: 3 }, lh: { note: 'D3', finger: 4 }, label: 'G' },
+      { measure: 2, beat: 3, rh: { note: 'D4', finger: 1 }, lh: null, label: 'G' },
+      { measure: 2, beat: 4, rh: { note: 'G4', finger: 3 }, lh: null, label: 'G' },
+
+      { measure: 3, beat: 1, rh: { note: 'A4', finger: 5 }, lh: { note: 'A3', finger: 2 }, label: 'Am Pulse' },
+      { measure: 3, beat: 2, rh: { note: 'E4', finger: 3 }, lh: { note: 'E3', finger: 5 }, label: 'Am' },
+      { measure: 3, beat: 3, rh: { note: 'C4', finger: 1 }, lh: null, label: 'Am' },
+      { measure: 3, beat: 4, rh: { note: 'E4', finger: 3 }, lh: null, label: 'Am' },
+
+      { measure: 4, beat: 1, rh: { note: 'F4', finger: 2 }, lh: { note: 'F3', finger: 4 }, label: 'F Clímax' },
+      { measure: 4, beat: 2, rh: { note: 'A4', finger: 4 }, lh: { note: 'C3', finger: 5 }, label: 'F' },
+      { measure: 4, beat: 3, rh: { note: 'C5', finger: 5 }, lh: null, label: 'F' },
+      { measure: 4, beat: 4, rh: { note: 'G4', finger: 3 }, lh: { note: 'G3', finger: 1 }, label: 'Resolución' }
+    ]
+  }
+};
+
+// ==================== ROADMAP DE 30 DÍAS ====================
+const ROADMAP_WEEKS = [
+  {
+    week: 1,
+    title: 'Semana 1: Geografía Teclada, Postura y la Primera Progresión Pop',
+    milestones: [
+      { id: 'w1d1', days: 'Días 1–2', desc: 'Ajuste postural de banqueta y hombros. Ubicación del Do central (C4) y escala de 5 dedos (C-D-E-F-G) a 60 BPM.', block: 1, action: 'right5' },
+      { id: 'w1d3', days: 'Días 3–4', desc: 'Construcción de las tríadas fundamentales C, G, Am y F con digitación 1-3-5 en mano derecha.', block: 2, action: 'triads' },
+      { id: 'w1d5', days: 'Días 5–6', desc: 'Ejecución de la progresión pop universal (C - G - Am - F) a 4 tiempos, añadiendo bajo en mano izquierda.', block: 3, action: 'pop' },
+      { id: 'w1d7', days: 'Día 7', desc: 'Graduación Semana 1: Interpretación completa del "Himno a la Alegría" manteniendo el metrónomo continuo.', block: 3, action: 'ode' }
+    ]
+  },
+  {
+    week: 2,
+    title: 'Semana 2: Tríadas Completas, Inversiones y Métodos de Estudio Profesional',
+    milestones: [
+      { id: 'w2d8', days: 'Días 8–9', desc: 'Incorporación de Re menor (Dm) y Mi menor (Em). Transiciones mediante notas comunes entre C, Am y F.', block: 2, action: 'smart' },
+      { id: 'w2d10', days: 'Días 10–11', desc: 'Ejercicios del Paso del Pulgar (Thumb Tuck) para unir la escala de 8 notas y acordes arpegiados.', block: 2, action: 'thumb' },
+      { id: 'w2d12', days: 'Días 12–13', desc: 'Implementación del Modo Bucle (Looping): aislar compases 1–2 o 3–4 y repetirlos a tempo controlado.', block: 3, action: 'loop' },
+      { id: 'w2d14', days: 'Día 14', desc: 'Graduación Semana 2: Canción pop completa utilizando acompañamiento de acordes invertidos sin saltos.', block: 3, action: 'pop' }
+    ]
+  },
+  {
+    week: 3,
+    title: 'Semana 3: Lectura Dual, Coordinación Rítmica y Movimiento Contrario',
+    milestones: [
+      { id: 'w3d15', days: 'Días 15–16', desc: 'Lectura dual en pantalla combinando Piano Roll con la ubicación de notas en Clave de Sol (FACE) y Fa.', block: 1, action: 'boss' },
+      { id: 'w3d17', days: 'Días 17–18', desc: 'Trabajo de métricas en compás 4/4 y compás de vals 3/4 con conteo rítmico en voz alta.', block: 3, action: 'greensleeves' },
+      { id: 'w3d19', days: 'Días 19–20', desc: 'Independencia motora mediante la escala en Movimiento Contrario partiendo del Do central hacia afuera.', block: 2, action: 'contrary' },
+      { id: 'w3d21', days: 'Día 21', desc: 'Graduación Semana 3: Interpretación de "Greensleeves" en 3/4, primero manos separadas y luego ambas.', block: 3, action: 'greensleeves' }
+    ]
+  },
+  {
+    week: 4,
+    title: 'Semana 4: Arpegios, Expresión Dinámica y Desafío "Live Band"',
+    milestones: [
+      { id: 'w4d22', days: 'Días 22–23', desc: 'Extensión de arpegios y fortalecimiento de los dedos 4 y 5 con uniformidad dinámica.', block: 3, action: 'liveband' },
+      { id: 'w4d24', days: 'Días 24–25', desc: 'Trabajo de articulación: alternar toque ligado (legato con pedal) y separado (staccato).', block: 2, action: 'triads' },
+      { id: 'w4d26', days: 'Días 26–27', desc: 'Integración con pistas de acompañamiento multipista (Backing Tracks), silenciando el piano guía.', block: 4, action: 'jam' },
+      { id: 'w4d28', days: 'Días 28–30', desc: 'Gran Desafío Final: Set de 2 canciones completas a 100% tempo + Jam Session con banda completa.', block: 4, action: 'jam' }
+    ]
+  }
+];
+
+// ==================== ESTADO GLOBAL DE LA APLICACIÓN ====================
+const state = {
+  inputMode: 'keyboard',
+  bandStyle: 'lofi',
+  activeBlock: 1,
+  timerSeconds: 300,
+  timerRunning: false,
+  timerInterval: null,
+
+  xp: Number(localStorage.getItem('kp_xp') || 120),
+  streak: Number(localStorage.getItem('kp_streak') || 1),
+  unlockedBadges: new Set(JSON.parse(localStorage.getItem('kp_badges') || '["c4"]')),
+  completedMilestones: new Set(JSON.parse(localStorage.getItem('kp_milestones') || '["w1d1"]')),
+
+  // Configuración musical
+  bpm: 60,
+  meter: 4,
+  currentBeat: 1,
+  metronomeActive: false,
+  metroTimer: null,
+  sustain: true,
+  showMnemonic: true,
+  showKeyLabels: true,
+
+  // Mezclador
+  tracks: {
+    drums: { active: true, vol: 0.75 },
+    bass: { active: true, vol: 0.80 },
+    pad: { active: true, vol: 0.65 },
+    guide: { active: true, vol: 0.85 }
+  },
+
+  // Bloque 1
+  b1Mode: 'right5',
+  b1Sequence: [],
+  b1Index: 0,
+  recentIntervals: [],
+  lastNoteTimestamp: 0,
+
+  // Bloque 2
+  b2Mode: 'triads',
+  selectedChord: 'C',
+  selectedInversion: 0,
+  testedChords: new Set(['C']),
+
+  // Bloque 3
+  selectedSong: 'ode',
+  handMode: 'both',
+  loopMode: 'all',
+  songPlaying: false,
+  songStepIndex: 0,
+  loopRepCount: 0,
+
+  // Bloque 4 (Jam Session)
+  jamRunning: false,
+  jamBarIndex: 0,
+  isRecording: false,
+  recordedNotes: [],
+  recordStartTime: 0,
+
+  // Notas activas y elementos visuales
+  pressedNotes: new Set(),
+  targetRightNotes: new Map(), // noteId -> finger
+  targetLeftNotes: new Map(),  // noteId -> finger
+  pivotNoteId: null,
+  visualRipples: []
+};
+
+// ==================== MOTOR DE AUDIO WEB AUDIO API ====================
+let audioCtx = null;
+let micStream = null;
+let micAnalyser = null;
+let micRafId = null;
+
+function ensureAudio() {
+  if (!audioCtx) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AudioContextClass();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+}
+
+function playFreqNote(freq, velocity = 0.85, duration = 0.9, isGuide = false) {
+  ensureAudio();
+
+  const now = audioCtx.currentTime;
+  const masterGain = audioCtx.createGain();
+  const filter = audioCtx.createBiquadFilter();
+
+  // Timbre cálido de piano híbrido sensible a la velocidad (piano -> forte)
+  const osc1 = audioCtx.createOscillator();
+  const osc2 = audioCtx.createOscillator();
+  osc1.type = 'triangle';
+  osc2.type = 'sine';
+
+  osc1.frequency.setValueAtTime(freq, now);
+  osc2.frequency.setValueAtTime(freq * 2, now);
+
+  const osc2Gain = audioCtx.createGain();
+  osc2Gain.gain.setValueAtTime(0.12 + velocity * 0.14, now);
+
+  filter.type = 'lowpass';
+  const cutoff = Math.min(6200, freq * (4 + velocity * 5));
+  filter.frequency.setValueAtTime(cutoff, now);
+
+  const releaseTime = state.sustain ? duration * 1.45 : duration * 0.45;
+  const finalVol = isGuide ? state.tracks.guide.vol * 0.45 : Math.max(0.08, velocity) * 0.45;
+
+  masterGain.gain.setValueAtTime(0.001, now);
+  masterGain.gain.linearRampToValueAtTime(finalVol, now + 0.01);
+  masterGain.gain.exponentialRampToValueAtTime(finalVol * 0.35, now + 0.18);
+  masterGain.gain.exponentialRampToValueAtTime(0.0008, now + releaseTime);
+
+  osc1.connect(filter);
+  osc2.connect(osc2Gain);
+  osc2Gain.connect(filter);
+  filter.connect(masterGain);
+  masterGain.connect(audioCtx.destination);
+
+  osc1.start(now);
+  osc2.start(now);
+  osc1.stop(now + releaseTime + 0.05);
+  osc2.stop(now + releaseTime + 0.05);
+}
+
+function playPianoNote(noteId, velocity = 0.85, duration = 0.9, isGuide = false) {
+  const noteObj = NOTE_BY_ID[noteId];
+  if (!noteObj) return;
+  playFreqNote(noteObj.freq, velocity, duration, isGuide);
+}
+
+// Sonidos de Batería, Bajo, Pad y Metrónomo para el Backing Track
+function playMetronomeClick(isDownbeat) {
+  if (!state.metronomeActive && !state.songPlaying && !state.jamRunning) return;
+  ensureAudio();
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(isDownbeat ? 1150 : 760, now);
+  gain.gain.setValueAtTime(0.14, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + 0.05);
+}
+
+function playDrumHit(beatIndex) {
+  if (!state.tracks.drums.active || state.tracks.drums.vol <= 0.01) return;
+  ensureAudio();
+  const now = audioCtx.currentTime;
+  const vol = state.tracks.drums.vol * 0.35;
+
+  if (beatIndex === 1 || beatIndex === 3) {
+    // Bombo (Kick)
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.frequency.setValueAtTime(125, now);
+    osc.frequency.exponentialRampToValueAtTime(38, now + 0.11);
+    gain.gain.setValueAtTime(vol, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.15);
+  } else {
+    // Caja / Rimshot suave en tiempos 2 y 4
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(290, now);
+    osc.frequency.exponentialRampToValueAtTime(110, now + 0.07);
+    gain.gain.setValueAtTime(vol * 0.7, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.09);
+  }
+}
+
+function playBassAndPad(rootNoteId, chordNotes = []) {
+  ensureAudio();
+  const now = audioCtx.currentTime;
+  const rootObj = NOTE_BY_ID[rootNoteId];
+
+  // Bajo
+  if (rootObj && state.tracks.bass.active && state.tracks.bass.vol > 0.01) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = state.bandStyle === 'synthwave' ? 'sawtooth' : 'triangle';
+    osc.frequency.setValueAtTime(rootObj.freq * 0.5, now); // 1 octava grave
+
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(420, now);
+
+    const v = state.tracks.bass.vol * 0.28;
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(v, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.7);
+  }
+
+  // Pad Armónico
+  if (chordNotes.length && state.tracks.pad.active && state.tracks.pad.vol > 0.01) {
+    chordNotes.forEach((nId) => {
+      const nObj = NOTE_BY_ID[nId];
+      if (!nObj) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = state.bandStyle === 'epic' ? 'sawtooth' : 'sine';
+      osc.frequency.setValueAtTime(nObj.freq, now);
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(900, now);
+
+      const v = state.tracks.pad.vol * 0.08;
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(v, now + 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.4);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.45);
+    });
+  }
+}
+
+// ==================== CONSTRUCCIÓN DEL TECLADO INTERACTIVO ====================
+function renderPianoKeyboard() {
+  const container = document.getElementById('piano-keyboard');
+  container.innerHTML = '';
+
+  const whiteNotes = NOTES_DATA.filter((n) => !n.isBlack);
+  const whiteElementsByIndex = {};
+
+  whiteNotes.forEach((note, idx) => {
+    const keyEl = document.createElement('div');
+    keyEl.className = 'white-key' + (note.isMiddleC ? ' middle-c' : '');
+    keyEl.dataset.note = note.id;
+
+    keyEl.innerHTML = `
+      <span class="key-finger-badge" id="fbadge-${note.id}">1</span>
+      <span class="key-note-label">${note.isMiddleC ? '★ ' : ''}${note.name}</span>
+      <span class="key-solfege-label">${note.solfege}</span>
+      <span class="key-shortcut">${note.key ? note.key.toUpperCase() : ''}</span>
+    `;
+
+    keyEl.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      handleUserNoteTrigger(note.id, 0.88);
+    });
+
+    container.appendChild(keyEl);
+    whiteElementsByIndex[note.id] = { el: keyEl, idx };
+  });
+
+  // Posicionar teclas negras sobre las blancas
+  const totalWhite = whiteNotes.length;
+  NOTES_DATA.filter((n) => n.isBlack).forEach((bNote) => {
+    const baseName = bNote.id.replace('#', '');
+    const baseInfo = whiteElementsByIndex[baseName];
+    if (!baseInfo) return;
+
+    const bEl = document.createElement('div');
+    bEl.className = 'black-key';
+    bEl.dataset.note = bNote.id;
+
+    const leftPct = ((baseInfo.idx + 0.68) / totalWhite) * 100;
+    bEl.style.left = `calc(${leftPct}% - 12px)`;
+
+    bEl.innerHTML = `
+      <span class="key-note-label">${bNote.name}</span>
+      <span class="key-shortcut">${bNote.key ? bNote.key.toUpperCase() : ''}</span>
+    `;
+
+    bEl.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      handleUserNoteTrigger(bNote.id, 0.88);
+    });
+
+    container.appendChild(bEl);
+  });
+
+  updateKeyboardHighlights();
+}
+
+function updateKeyboardHighlights() {
+  document.querySelectorAll('.white-key, .black-key').forEach((el) => {
+    const noteId = el.dataset.note;
+    el.classList.remove('target-rh', 'target-lh', 'target-pivot', 'show-finger');
+
+    const badge = document.getElementById(`fbadge-${noteId}`);
+    if (state.pivotNoteId === noteId) {
+      el.classList.add('target-pivot');
+    } else if (state.targetRightNotes.has(noteId)) {
+      el.classList.add('target-rh');
+    } else if (state.targetLeftNotes.has(noteId)) {
+      el.classList.add('target-lh');
+    }
+
+    const finger = state.targetRightNotes.get(noteId) || state.targetLeftNotes.get(noteId);
+    if (finger && badge) {
+      badge.textContent = finger;
+      el.classList.add('show-finger');
+    }
+  });
+}
+
+// ==================== DISPARO DE NOTAS DEL USUARIO ====================
+function handleUserNoteTrigger(noteId, velocity = 0.9, holdMode = false) {
+  const noteObj = NOTE_BY_ID[noteId];
+  if (!noteObj) return;
+
+  playPianoNote(noteId, velocity, 0.85, false);
+
+  // Animación en tecla física/virtual
+  const keyEl = document.querySelector(`[data-note="${noteId}"]`);
+  if (keyEl) {
+    keyEl.classList.add('active-press');
+    if (!holdMode) {
+      setTimeout(() => keyEl.classList.remove('active-press'), 220);
+    }
+  }
+
+  state.pressedNotes.add(noteId);
+  if (!holdMode) {
+    setTimeout(() => state.pressedNotes.delete(noteId), 380);
+  }
+
+  // Efecto visual en Canvas Dual
+  state.visualRipples.push({
+    noteId,
+    createdAt: performance.now(),
+    color: noteObj.hand === 'lh' ? '#ff4d94' : '#00f2fe'
+  });
+
+  // Si estamos en Onboarding y toca C4
+  if (noteId === 'C4') {
+    const c4Status = document.getElementById('onboarding-c4-status');
+    if (c4Status) {
+      c4Status.textContent = '✅ ¡Do Central (C4 · 261.63 Hz) Localizado con Éxito!';
+      c4Status.classList.add('found');
+    }
+    unlockBadge('c4');
+  }
+
+  // Si está grabando en Jam Session
+  if (state.isRecording) {
+    state.recordedNotes.push({
+      noteId,
+      timeOffset: performance.now() - state.recordStartTime
+    });
+  }
+
+  // Evaluar progreso según el bloque activo
+  evaluatePedagogicalHit(noteId);
+}
+
+function handleUserNoteRelease(noteId) {
+  state.pressedNotes.delete(noteId);
+  const keyEl = document.querySelector(`[data-note="${noteId}"]`);
+  if (keyEl) {
+    keyEl.classList.remove('active-press');
+  }
+}
+
+function evaluatePedagogicalHit(noteId) {
+  const feedbackEl = document.getElementById('accuracy-feedback');
+  const noteObj = NOTE_BY_ID[noteId];
+
+  // Medir uniformidad rítmica
+  const now = performance.now();
+  if (state.lastNoteTimestamp > 0) {
+    const delta = now - state.lastNoteTimestamp;
+    if (delta > 150 && delta < 2200) {
+      state.recentIntervals.push(delta);
+      if (state.recentIntervals.length > 6) state.recentIntervals.shift();
+      if (state.recentIntervals.length >= 3) {
+        const avg = state.recentIntervals.reduce((a, b) => a + b, 0) / state.recentIntervals.length;
+        const variance = state.recentIntervals.reduce((acc, v) => acc + Math.abs(v - avg), 0) / state.recentIntervals.length;
+        const score = Math.max(65, Math.min(99, Math.round(100 - (variance / avg) * 45)));
+        document.getElementById('evenness-fill').style.width = `${score}%`;
+        document.getElementById('evenness-val').textContent = `${score}%`;
+      }
+    }
+  }
+  state.lastNoteTimestamp = now;
+
+  // Bloque 1 o secuencias paso a paso en Bloque 2
+  if (state.activeBlock === 1 || (state.activeBlock === 2 && (state.b2Mode === 'thumb' || state.b2Mode === 'contrary'))) {
+    const currentStep = state.b1Sequence[state.b1Index];
+    if (!currentStep) return;
+
+    if (currentStep.notes.includes(noteId)) {
+      feedbackEl.textContent = `🟢 ¡Exacto! ${noteObj.name} (${noteObj.solfege}) · Dedo ${currentStep.finger}`;
+      feedbackEl.style.color = '#10b981';
+      addXP(10);
+
+      state.b1Index++;
+      if (state.b1Index >= state.b1Sequence.length) {
+        state.b1Index = 0;
+        addXP(40);
+        unlockBadge('fivefingers');
+        setCoachMessage('🎉 ¡Secuencia completada con éxito! Mantén las muñecas elásticas y repite buscando un sonido aún más parejo.');
+      }
+      syncSequenceTargets();
+    } else {
+      feedbackEl.textContent = `🟡 Tocaste ${noteObj.name} (${noteObj.solfege}) · Buscamos ${currentStep.label}`;
+      feedbackEl.style.color = '#f59e0b';
+    }
+    return;
+  }
+
+  // Bloque 2: Detección Polifónica de Tríadas en Vivo
+  if (state.activeBlock === 2) {
+    const targetTriadNotes = [...state.targetRightNotes.keys()];
+    const allTriadPressed =
+      targetTriadNotes.length > 0 && targetTriadNotes.every((tNote) => state.pressedNotes.has(tNote));
+
+    if (allTriadPressed) {
+      feedbackEl.textContent = `🔥 ¡TRÍADA COMPLETA DETECTADA: ${TRIADS_DB[state.selectedChord].title}!`;
+      feedbackEl.style.color = '#10b981';
+      addXP(25);
+      unlockBadge('chords');
+
+      // Si está en Modo Conexión SmartChords, avanzar automáticamente por C -> G -> Am -> F
+      if (state.b2Mode === 'smart') {
+        const popOrder = ['C', 'G', 'Am', 'F'];
+        const nextIdx = (popOrder.indexOf(state.selectedChord) + 1) % popOrder.length;
+        const nextChord = popOrder[nextIdx];
+        setTimeout(() => {
+          state.selectedChord = nextChord;
+          const smartInvMap = { C: 0, G: 1, Am: 0, F: 2 };
+          state.selectedInversion = smartInvMap[nextChord] ?? 0;
+          applyChordSelection(false);
+          setCoachMessage(`✨ ¡Excelente enlace! Ahora conecta hacia <strong>${TRIADS_DB[nextChord].title}</strong> manteniendo la nota pivote verde.`);
+        }, 550);
+      }
+    } else if (state.targetRightNotes.has(noteId) || state.targetLeftNotes.has(noteId)) {
+      feedbackEl.textContent = `🟢 Nota del acorde ${state.selectedChord}: ${noteObj.name} (${noteObj.solfege})`;
+      feedbackEl.style.color = '#10b981';
+      addXP(5);
+    } else {
+      feedbackEl.textContent = `🎵 Explorando: ${noteObj.name} (${noteObj.solfege})`;
+      feedbackEl.style.color = '#00f2fe';
+    }
+    return;
+  }
+
+  // Bloque 3: Avance Interactivo Paso a Paso cuando tocas la nota objetivo en tu piano USB
+  if (state.activeBlock === 3 && !state.songPlaying) {
+    if (state.targetRightNotes.has(noteId) || state.targetLeftNotes.has(noteId)) {
+      feedbackEl.textContent = `🟢 ¡Paso Correcto! ${noteObj.name} (${noteObj.solfege})`;
+      feedbackEl.style.color = '#10b981';
+      addXP(12);
+
+      const song = SONGS_DB[state.selectedSong];
+      if (song) {
+        let minIdx = 0;
+        let maxIdx = song.steps.length - 1;
+        if (state.loopMode === 'm12') {
+          maxIdx = song.steps.findIndex((s) => s.measure > 2) - 1;
+          if (maxIdx < 0) maxIdx = song.steps.length - 1;
+        } else if (state.loopMode === 'm34') {
+          minIdx = song.steps.findIndex((s) => s.measure >= 3);
+          if (minIdx < 0) minIdx = 0;
+        }
+        state.songStepIndex++;
+        if (state.songStepIndex > maxIdx || state.songStepIndex < minIdx) {
+          state.songStepIndex = minIdx;
+          state.loopRepCount++;
+          document.getElementById('loop-rep-count').textContent = state.loopRepCount;
+          unlockBadge('loop');
+        }
+        loadSongTargetStep();
+      }
+      return;
+    }
+  }
+
+  // Bloque 3 (en reproducción) o Bloque 4
+  feedbackEl.textContent = `🎹 Sonando: ${noteObj.name} (${noteObj.solfege} · ${Math.round(noteObj.freq)} Hz)`;
+  feedbackEl.style.color = '#00f2fe';
+  addXP(4);
+}
+
+// ==================== BLOQUE 1 & EJERCICIOS DE SECUENCIA ====================
+function loadBlock1Exercise(mode) {
+  state.b1Mode = mode;
+  state.b1Index = 0;
+  state.pivotNoteId = null;
+
+  document.querySelectorAll('[data-b1-mode]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.b1Mode === mode);
+  });
+
+  // Ocultar/mostrar etiquetas en Boss Fight
+  const kb = document.getElementById('piano-keyboard');
+  if (mode === 'boss') {
+    kb.classList.add('hide-labels');
+    setCoachMessage('🔥 BOSS FIGHT DE CALENTAMIENTO: Etiquetas ocultas. Confía en los grupos de 2 y 3 teclas negras y guía tu oído de Do4 a Sol4.');
+  } else {
+    if (state.showKeyLabels) kb.classList.remove('hide-labels');
+  }
+
+  if (mode === 'left5') {
+    state.b1Sequence = [
+      { notes: ['C3'], finger: 5, label: 'C3 (Do)', hand: 'lh' },
+      { notes: ['D3'], finger: 4, label: 'D3 (Re)', hand: 'lh' },
+      { notes: ['E3'], finger: 3, label: 'E3 (Mi)', hand: 'lh' },
+      { notes: ['F3'], finger: 2, label: 'F3 (Fa)', hand: 'lh' },
+      { notes: ['G3'], finger: 1, label: 'G3 (Sol)', hand: 'lh' },
+      { notes: ['F3'], finger: 2, label: 'F3 (Fa)', hand: 'lh' },
+      { notes: ['E3'], finger: 3, label: 'E3 (Mi)', hand: 'lh' },
+      { notes: ['D3'], finger: 4, label: 'D3 (Re)', hand: 'lh' },
+      { notes: ['C3'], finger: 5, label: 'C3 (Do)', hand: 'lh' }
+    ];
+    setCoachMessage('🤚 Mano Izquierda (Clave de Fa): El meñique (Dedo 5) inicia en C3 (tecla Z en PC) y sube hasta el pulgar (Dedo 1) en G3.');
+  } else {
+    state.b1Sequence = [
+      { notes: ['C4'], finger: 1, label: 'C4 (Do)', hand: 'rh' },
+      { notes: ['D4'], finger: 2, label: 'D4 (Re)', hand: 'rh' },
+      { notes: ['E4'], finger: 3, label: 'E4 (Mi)', hand: 'rh' },
+      { notes: ['F4'], finger: 4, label: 'F4 (Fa)', hand: 'rh' },
+      { notes: ['G4'], finger: 5, label: 'G4 (Sol)', hand: 'rh' },
+      { notes: ['F4'], finger: 4, label: 'F4 (Fa)', hand: 'rh' },
+      { notes: ['E4'], finger: 3, label: 'E4 (Mi)', hand: 'rh' },
+      { notes: ['D4'], finger: 2, label: 'D4 (Re)', hand: 'rh' },
+      { notes: ['C4'], finger: 1, label: 'C4 (Do)', hand: 'rh' }
+    ];
+    if (mode !== 'boss') {
+      setCoachMessage('✋ Mano Derecha (Clave de Sol): Pulgar (Dedo 1) en Do Central (C4 · tecla A). Sube hasta Sol4 cuidando que el 4º dedo suene firme.');
+    }
+  }
+
+  syncSequenceTargets();
+}
+
+function syncSequenceTargets() {
+  state.targetRightNotes.clear();
+  state.targetLeftNotes.clear();
+
+  const currentStep = state.b1Sequence[state.b1Index];
+  if (currentStep) {
+    currentStep.notes.forEach((nId) => {
+      const nObj = NOTE_BY_ID[nId];
+      if (nObj && nObj.hand === 'lh') {
+        state.targetLeftNotes.set(nId, currentStep.finger);
+      } else {
+        state.targetRightNotes.set(nId, currentStep.finger);
+      }
+    });
+  }
+
+  // Renderizar píldoras de secuencia en Bloque 1
+  const container = document.getElementById('b1-sequence-steps');
+  if (container) {
+    container.innerHTML = state.b1Sequence
+      .map((s, idx) => {
+        const cls = idx < state.b1Index ? 'done' : idx === state.b1Index ? 'current' : '';
+        return `<span class="seq-note-pill ${cls}">${s.label} [${s.finger}]</span>`;
+      })
+      .join('');
+  }
+
+  updateKeyboardHighlights();
+}
+
+// ==================== BLOQUE 2: SMARTCHORDS, INVERSIONES Y PASO DEL PULGAR ====================
+function loadBlock2Mode(mode) {
+  state.b2Mode = mode;
+  document.querySelectorAll('[data-b2-mode]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.b2Mode === mode);
+  });
+
+  if (mode === 'thumb') {
+    // Paso del pulgar (Thumb Tuck): C4(1)-D4(2)-E4(3) -> F4(1)-G4(2)-A4(3)-B4(4)-C5(5)
+    state.b1Index = 0;
+    state.b1Sequence = [
+      { notes: ['C4'], finger: 1, label: 'C4 (1)', hand: 'rh' },
+      { notes: ['D4'], finger: 2, label: 'D4 (2)', hand: 'rh' },
+      { notes: ['E4'], finger: 3, label: 'E4 (3)', hand: 'rh' },
+      { notes: ['F4'], finger: 1, label: '⚡F4 (Pulgar 1)', hand: 'rh' },
+      { notes: ['G4'], finger: 2, label: 'G4 (2)', hand: 'rh' },
+      { notes: ['A4'], finger: 3, label: 'A4 (3)', hand: 'rh' },
+      { notes: ['B4'], finger: 4, label: 'B4 (4)', hand: 'rh' },
+      { notes: ['C5'], finger: 5, label: 'C5 (5)', hand: 'rh' }
+    ];
+    state.pivotNoteId = 'F4';
+    syncSequenceTargets();
+    document.getElementById('chord-formula-text').innerHTML =
+      '<strong>Paso del Pulgar (Thumb Tuck):</strong> Toca Do(1) - Re(2) - Mi(3) y desliza el pulgar por debajo hacia <strong>Fa4 (1)</strong> sin golpear fuerte.';
+    document.getElementById('common-note-badge').textContent = '🟡 Punto Crítico: Transición rasante Mi4 (3) → Fa4 (1)';
+    setCoachMessage('👍 Paso del Pulgar: Al llegar a Mi4 (Dedo 3), tu pulgar viaja como un submarino por debajo de la palma hacia Fa4 sin levantar el codo.');
+    return;
+  }
+
+  if (mode === 'contrary') {
+    // Movimiento contrario en espejo desde C4
+    state.b1Index = 0;
+    state.b1Sequence = [
+      { notes: ['C4'], finger: 1, label: 'Centro C4', hand: 'rh' },
+      { notes: ['D4', 'B3'], finger: 2, label: 'D4 + B3', hand: 'rh' },
+      { notes: ['E4', 'A3'], finger: 3, label: 'E4 + A3', hand: 'rh' },
+      { notes: ['F4', 'G3'], finger: 4, label: 'F4 + G3', hand: 'rh' },
+      { notes: ['G4', 'F3'], finger: 5, label: 'G4 + F3', hand: 'rh' }
+    ];
+    state.pivotNoteId = 'C4';
+    syncSequenceTargets();
+    state.targetLeftNotes.set('B3', 2);
+    state.targetLeftNotes.set('A3', 3);
+    updateKeyboardHighlights();
+    document.getElementById('chord-formula-text').innerHTML =
+      '<strong>Escala en Movimiento Contrario:</strong> Ambos pulgares parten de Do4 (C4) y se abren en espejo con los mismos dedos (1-2-3-4-5).';
+    document.getElementById('common-note-badge').textContent = '🧠 Disociación Asimétrica Activa';
+    setCoachMessage('🪞 Movimiento Contrario: Derecha sube (Do-Re-Mi-Fa-Sol) mientras Izquierda baja (Do-Si-La-Sol-Fa) usando exactamente los mismos dedos.');
+    return;
+  }
+
+  // Modo Tríadas o SmartChords
+  if (mode === 'smart') {
+    // Seleccionar automáticamente la inversión más ergonómica
+    const smartInvMap = { C: 0, G: 1, Am: 0, F: 2, Dm: 0, Em: 1 };
+    state.selectedInversion = smartInvMap[state.selectedChord] ?? 0;
+  }
+  applyChordSelection();
+}
+
+function applyChordSelection(playAudio = false) {
+  const chordData = TRIADS_DB[state.selectedChord];
+  if (!chordData) return;
+
+  const invObj = chordData.inversions[state.selectedInversion] || chordData.inversions[0];
+
+  document.querySelectorAll('.chord-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.chord === state.selectedChord);
+  });
+  document.querySelectorAll('.inv-btn').forEach((btn) => {
+    btn.classList.toggle('active', Number(btn.dataset.inv) === state.selectedInversion);
+  });
+
+  state.targetRightNotes.clear();
+  state.targetLeftNotes.clear();
+
+  invObj.notes.forEach((nId, i) => {
+    state.targetRightNotes.set(nId, invObj.fingers[i]);
+  });
+  state.targetLeftNotes.set(chordData.bass, 5);
+  state.pivotNoteId = invObj.pivot;
+
+  updateKeyboardHighlights();
+
+  const notesText = invObj.notes
+    .map((n, i) => `${n} (${NOTE_BY_ID[n]?.solfege} · Dedo ${invObj.fingers[i]})`)
+    .join(' + ');
+
+  document.getElementById('chord-formula-text').innerHTML =
+    `<strong>${chordData.title} [${invObj.label}]:</strong> ${notesText} · <em>${chordData.feeling}</em>`;
+  document.getElementById('common-note-badge').textContent = `🟢 Nota Pivote (${invObj.pivot}): ${invObj.pivotTip}`;
+
+  state.testedChords.add(state.selectedChord);
+  if (state.testedChords.size >= 4) {
+    unlockBadge('chords');
+  }
+
+  if (playAudio) {
+    playBassAndPad(chordData.bass, invObj.notes);
+    invObj.notes.forEach((nId, idx) => {
+      setTimeout(() => playPianoNote(nId, 0.85, 1.1, false), idx * 45);
+    });
+  }
+}
+
+// ==================== BLOQUE 3: REPRODUCTOR DE CANCIÓN Y MODO BUCLE ====================
+function loadSongTargetStep() {
+  const song = SONGS_DB[state.selectedSong];
+  if (!song) return;
+
+  const step = song.steps[state.songStepIndex];
+  if (!step) return;
+
+  state.targetRightNotes.clear();
+  state.targetLeftNotes.clear();
+  state.pivotNoteId = null;
+
+  if ((state.handMode === 'right' || state.handMode === 'both') && step.rh) {
+    state.targetRightNotes.set(step.rh.note, step.rh.finger);
+  }
+  if ((state.handMode === 'left' || state.handMode === 'both') && step.lh) {
+    state.targetLeftNotes.set(step.lh.note, step.lh.finger);
+  }
+
+  updateKeyboardHighlights();
+}
+
+function advanceSongStep() {
+  const song = SONGS_DB[state.selectedSong];
+  if (!song) return;
+
+  const step = song.steps[state.songStepIndex];
+  if (!step) return;
+
+  loadSongTargetStep();
+
+  // Sonar notas según aislamiento de manos y pista guía
+  if ((state.handMode === 'right' || state.handMode === 'both') && step.rh && state.tracks.guide.active) {
+    playPianoNote(step.rh.note, 0.82, 0.55, true);
+  }
+  if ((state.handMode === 'left' || state.handMode === 'both') && step.lh) {
+    playPianoNote(step.lh.note, 0.78, 0.85, true);
+    playBassAndPad(step.lh.note, []);
+  }
+
+  playDrumHit(step.beat);
+
+  // Calcular siguiente paso respetando el Modo Bucle (Looping)
+  let minIdx = 0;
+  let maxIdx = song.steps.length - 1;
+
+  if (state.loopMode === 'm12') {
+    minIdx = 0;
+    maxIdx = song.steps.findIndex((s) => s.measure > 2) - 1;
+    if (maxIdx < 0) maxIdx = song.steps.length - 1;
+  } else if (state.loopMode === 'm34') {
+    minIdx = song.steps.findIndex((s) => s.measure >= 3);
+    if (minIdx < 0) minIdx = 0;
+    maxIdx = song.steps.length - 1;
+  }
+
+  state.songStepIndex++;
+  if (state.songStepIndex > maxIdx || state.songStepIndex < minIdx) {
+    state.songStepIndex = minIdx;
+    state.loopRepCount++;
+    document.getElementById('loop-rep-count').textContent = state.loopRepCount;
+    unlockBadge('loop');
+    addXP(25);
+  }
+}
+
+// ==================== PULSO GLOBAL, METRÓNOMO Y JAM SESSION ====================
+function restartPulseEngine() {
+  if (state.metroTimer) {
+    clearInterval(state.metroTimer);
+    state.metroTimer = null;
+  }
+
+  const intervalMs = (60 / state.bpm) * 1000;
+  state.metroTimer = setInterval(() => {
+    const isDownbeat = state.currentBeat === 1;
+
+    // Actualizar LEDs de conteo en voz alta
+    document.querySelectorAll('.beat-led').forEach((led) => {
+      const b = Number(led.dataset.beat);
+      led.style.display = b <= state.meter ? 'block' : 'none';
+      led.classList.toggle('active', b === state.currentBeat);
+    });
+
+    const words = ['Uno', 'Dos', 'Tres', 'Cuatro'];
+    document.getElementById('voice-count-badge').textContent =
+      `Conteo: "${words[state.currentBeat - 1] || 'Uno'}" (${state.currentBeat}/${state.meter})`;
+
+    if (state.metronomeActive) {
+      playMetronomeClick(isDownbeat);
+    }
+
+    if (state.songPlaying) {
+      advanceSongStep();
+    }
+
+    if (state.jamRunning) {
+      runJamBeat(isDownbeat);
+    }
+
+    state.currentBeat++;
+    if (state.currentBeat > state.meter) {
+      state.currentBeat = 1;
+    }
+  }, intervalMs);
+}
+
+function runJamBeat(isDownbeat) {
+  const jamChords = ['C', 'G', 'Am', 'F'];
+  if (isDownbeat) {
+    const chordKey = jamChords[state.jamBarIndex];
+    const chordObj = TRIADS_DB[chordKey];
+    const invNotes = chordObj.inversions[0].notes;
+
+    playBassAndPad(chordObj.bass, invNotes);
+
+    // Resaltar barra activa en UI
+    document.querySelectorAll('.jam-bar').forEach((bar, idx) => {
+      bar.classList.toggle('active', idx === state.jamBarIndex);
+    });
+
+    // Marcar notas seguras en el teclado para improvisar
+    state.targetRightNotes.clear();
+    state.targetLeftNotes.clear();
+    invNotes.forEach((n, idx) => state.targetRightNotes.set(n, [1, 3, 5][idx]));
+    state.targetLeftNotes.set(chordObj.bass, 5);
+    updateKeyboardHighlights();
+
+    state.jamBarIndex = (state.jamBarIndex + 1) % jamChords.length;
+  }
+  playDrumHit(state.currentBeat);
+}
+
+// ==================== VISUALIZADOR DUAL (PENTAGRAMA + PIANO ROLL EN CANVAS) ====================
+function startDualCanvasLoop() {
+  const canvas = document.getElementById('dual-canvas');
+  const ctx = canvas.getContext('2d');
+
+  function renderFrame(now) {
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    // Fondo dividido: Mitad Superior = Gran Pentagrama | Mitad Inferior = Piano Roll
+    const splitY = 148;
+    ctx.fillStyle = '#0c101d';
+    ctx.fillRect(0, 0, W, splitY);
+    ctx.fillStyle = '#080b14';
+    ctx.fillRect(0, splitY, W, H - splitY);
+
+    // Línea divisoria brillante
+    ctx.strokeStyle = 'rgba(0, 242, 254, 0.28)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(0, splitY);
+    ctx.lineTo(W, splitY);
+    ctx.stroke();
+
+    // 1. DIBUJAR GRAN PENTAGRAMA (CLAVE DE SOL Y CLAVE DE FA)
+    const lineGap = 8;
+    const trebleTopY = 22; // F5
+    const bassTopY = 88;   // A3
+
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+    ctx.lineWidth = 1;
+
+    // 5 líneas Clave de Sol (Mi4, Sol4, Si4, Re5, Fa5)
+    for (let i = 0; i < 5; i++) {
+      const y = trebleTopY + i * lineGap;
+      ctx.beginPath();
+      ctx.moveTo(55, y);
+      ctx.lineTo(W - 20, y);
+      ctx.stroke();
+    }
+
+    // 5 líneas Clave de Fa (Sol2, Si2, Re3, Fa3, La3)
+    for (let i = 0; i < 5; i++) {
+      const y = bassTopY + i * lineGap;
+      ctx.beginPath();
+      ctx.moveTo(55, y);
+      ctx.lineTo(W - 20, y);
+      ctx.stroke();
+    }
+
+    // Iconos de Claves
+    ctx.fillStyle = '#00f2fe';
+    ctx.font = 'bold 26px serif';
+    ctx.fillText('𝄞', 22, trebleTopY + 28);
+    ctx.fillStyle = '#ff4d94';
+    ctx.font = 'bold 22px serif';
+    ctx.fillText('𝄢', 22, bassTopY + 24);
+
+    // Guía Mnemotécnica FACE (Espacios de Clave de Sol)
+    if (state.showMnemonic) {
+      ctx.font = 'bold 9px Inter, sans-serif';
+      ctx.fillStyle = 'rgba(0, 242, 254, 0.65)';
+      const faceSpaces = [
+        { letter: 'F (Fa4)', y: trebleTopY + 3.5 * lineGap },
+        { letter: 'A (La4)', y: trebleTopY + 2.5 * lineGap },
+        { letter: 'C (Do5)', y: trebleTopY + 1.5 * lineGap },
+        { letter: 'E (Mi5)', y: trebleTopY + 0.5 * lineGap }
+      ];
+      faceSpaces.forEach((sp, idx) => {
+        ctx.fillText(sp.letter, 70 + idx * 52, sp.y + 3);
+      });
+
+      ctx.fillStyle = 'rgba(255, 77, 148, 0.65)';
+      ctx.fillText('Clave de Fa (Mano Izq: C3–B3)', 70, bassTopY + 4.3 * lineGap);
+    }
+
+    // Calcular coordenadas X por cada tecla blanca para alinear Pentagrama y Piano Roll
+    const whiteNotes = NOTES_DATA.filter((n) => !n.isBlack);
+    const colW = W / whiteNotes.length;
+
+    // 2. DIBUJAR CARRIL DE PIANO ROLL Y NOTAS EN PENTAGRAMA
+    whiteNotes.forEach((wNote, idx) => {
+      const xCenter = (idx + 0.5) * colW;
+
+      // Guías verticales tenues en el Piano Roll
+      ctx.strokeStyle = wNote.isMiddleC ? 'rgba(245, 158, 11, 0.25)' : 'rgba(255, 255, 255, 0.05)';
+      ctx.beginPath();
+      ctx.moveTo(idx * colW, splitY);
+      ctx.lineTo(idx * colW, H);
+      ctx.stroke();
+
+      const isTargetRH = state.targetRightNotes.has(wNote.id);
+      const isTargetLH = state.targetLeftNotes.has(wNote.id);
+      const isPivot = state.pivotNoteId === wNote.id;
+      const isPressed = state.pressedNotes.has(wNote.id);
+
+      if (isTargetRH || isTargetLH || isPressed) {
+        const finger = state.targetRightNotes.get(wNote.id) || state.targetLeftNotes.get(wNote.id) || '';
+        const color = isPivot ? '#10b981' : isTargetLH || wNote.hand === 'lh' ? '#ff4d94' : '#00f2fe';
+
+        // Barra en Piano Roll (Mitad Inferior)
+        const barH = isPressed ? H - splitY - 12 : 68;
+        const barY = H - barH - 4;
+
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.roundRect(idx * colW + 4, barY, colW - 8, barH, 6);
+        ctx.fill();
+
+        // Etiqueta dual dentro del bloque Piano Roll
+        ctx.fillStyle = '#06101a';
+        ctx.font = 'bold 10px JetBrains Mono, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${wNote.name}`, xCenter, barY + 16);
+        ctx.font = '600 9px Inter, sans-serif';
+        ctx.fillText(`${wNote.solfege}`, xCenter, barY + 29);
+        if (finger) {
+          ctx.fillText(`D${finger}`, xCenter, barY + 44);
+        }
+
+        // Nota iluminada en el Gran Pentagrama (Mitad Superior)
+        // C4 (staffPos 0) se ubica en y = trebleTopY + 5 * lineGap (1 línea adicional debajo de Sol)
+        let noteY;
+        if (wNote.staffPos >= 0) {
+          const c4Y = trebleTopY + 5 * lineGap;
+          noteY = c4Y - wNote.staffPos * (lineGap / 2);
+        } else {
+          // Clave de Fa: La3 (staffPos -2) es la línea superior (bassTopY)
+          const a3Y = bassTopY;
+          noteY = a3Y - (wNote.staffPos + 2) * (lineGap / 2);
+        }
+
+        // Línea adicional para Do Central (C4)
+        if (wNote.isMiddleC) {
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(xCenter - 12, noteY);
+          ctx.lineTo(xCenter + 12, noteY);
+          ctx.stroke();
+        }
+
+        // Cabeza de nota en el pentagrama
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.ellipse(xCenter, noteY, 7, 5, -0.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Etiqueta sobre la nota en pentagrama
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 10px JetBrains Mono, monospace';
+        ctx.fillText(`${wNote.name} (${wNote.solfege})`, xCenter, noteY - 9);
+      }
+    });
+
+    // Ondas de impacto cuando el usuario toca una tecla
+    state.visualRipples = state.visualRipples.filter((r) => now - r.createdAt < 450);
+    state.visualRipples.forEach((r) => {
+      const idx = whiteNotes.findIndex((w) => w.id === r.noteId.replace('#', ''));
+      if (idx < 0) return;
+      const age = (now - r.createdAt) / 450;
+      const xCenter = (idx + 0.5) * colW;
+      ctx.strokeStyle = r.color;
+      ctx.globalAlpha = 1 - age;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(xCenter, H - 22, 10 + age * 28, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    });
+
+    ctx.textAlign = 'left';
+    requestAnimationFrame(renderFrame);
+  }
+
+  requestAnimationFrame(renderFrame);
+}
+
+// ==================== DETECCIÓN WEB MIDI (USB PLUG & PLAY 88 TECLAS) & MICRÓFONO ====================
+const PITCH_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const SOLFEGE_NAMES = ['Do', 'Do#', 'Re', 'Re#', 'Mi', 'Fa', 'Fa#', 'Sol', 'Sol#', 'La', 'La#', 'Si'];
+
+function handleMIDIMessage(msg) {
+  const [status, data1, data2] = msg.data;
+  const cmd = status & 0xf0;
+
+  // Control Change (0xB0): Pedal de Sustain físico (CC 64)
+  if (cmd === 0xb0 && data1 === 64) {
+    state.sustain = data2 >= 64;
+    const sustainChk = document.getElementById('sustain-toggle');
+    if (sustainChk) sustainChk.checked = state.sustain;
+    return;
+  }
+
+  // Note Off (0x80 o Note On con velocidad 0)
+  if (cmd === 0x80 || (cmd === 0x90 && data2 === 0)) {
+    const noteObj = NOTE_BY_MIDI[data1];
+    if (noteObj) handleUserNoteRelease(noteObj.id);
+    return;
+  }
+
+  // Note On (0x90) con velocidad > 0
+  if (cmd === 0x90 && data2 > 0) {
+    const midiNote = data1;
+    const normVel = Math.max(0.15, Math.min(1.0, data2 / 127));
+    const noteObj = NOTE_BY_MIDI[midiNote];
+
+    if (noteObj) {
+      handleUserNoteTrigger(noteObj.id, normVel, true);
+    } else {
+      // Cualquier otra tecla de un piano de 88 teclas (A0 a C8 fuera del rango visual C3–E5)
+      const freq = 440 * Math.pow(2, (midiNote - 69) / 12);
+      playFreqNote(freq, normVel, 0.9, false);
+      const pitchIdx = midiNote % 12;
+      const octave = Math.floor(midiNote / 12) - 1;
+      const fullName = `${PITCH_NAMES[pitchIdx]}${octave}`;
+      const solfege = SOLFEGE_NAMES[pitchIdx];
+      const feedbackEl = document.getElementById('accuracy-feedback');
+      if (feedbackEl) {
+        feedbackEl.textContent = `🎹 USB MIDI (88 Teclas): ${fullName} (${solfege}) · Vel ${Math.round(normVel * 100)}%`;
+        feedbackEl.style.color = '#00f2fe';
+      }
+      addXP(4);
+    }
+  }
+}
+
+async function enableWebMIDI(silent = false) {
+  if (!navigator.requestMIDIAccess) {
+    if (!silent) {
+      setCoachMessage('ℹ️ Tu navegador no soporta Web MIDI (usa Chrome, Edge o Brave para conexión por cable USB).');
+    }
+    return;
+  }
+  try {
+    const midiAccess = await navigator.requestMIDIAccess();
+
+    const bindInputs = () => {
+      const names = [];
+      for (const input of midiAccess.inputs.values()) {
+        if (input.state === 'connected') {
+          names.push(input.name || 'Piano USB');
+          input.onmidimessage = handleMIDIMessage;
+        }
+      }
+      const labelEl = document.getElementById('active-input-label');
+      if (names.length > 0) {
+        const shortName = names[0].length > 18 ? names[0].slice(0, 18) + '…' : names[0];
+        if (labelEl) labelEl.textContent = `🔌 USB: ${shortName}`;
+        setCoachMessage(`🎹 <strong>Piano USB Conectado (${names.join(', ')})</strong>: Detección de 88 teclas, sensibilidad a la fuerza (Velocity) y pedal Sustain (CC 64) activos.`);
+      } else if (!silent) {
+        if (labelEl) labelEl.textContent = 'USB MIDI (Esperando piano...)';
+        setCoachMessage('🔌 Modo USB/MIDI listo. Conecta tu teclado con el cable USB a la PC y enciéndelo: se detectará automáticamente.');
+      }
+    };
+
+    bindInputs();
+    // Detección en caliente (Hot-Plug) cuando conectas o enciendes el piano USB
+    midiAccess.onstatechange = () => bindInputs();
+  } catch (err) {
+    if (!silent) {
+      setCoachMessage('⚠️ Permiso Web MIDI denegado o bloqueado. Asegúrate de usar Chrome/Edge y permitir el acceso a dispositivos MIDI.');
+    }
+  }
+}
+
+async function enableMicrophonePitch() {
+  try {
+    ensureAudio();
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const source = audioCtx.createMediaStreamSource(micStream);
+    micAnalyser = audioCtx.createAnalyser();
+    micAnalyser.fftSize = 2048;
+    source.connect(micAnalyser);
+
+    const buf = new Float32Array(micAnalyser.fftSize);
+    let lastDetectedNote = null;
+    let lastDetectTime = 0;
+
+    function detectPitchLoop() {
+      if (state.inputMode !== 'mic') return;
+      micAnalyser.getFloatTimeDomainData(buf);
+      const freq = autoCorrelate(buf, audioCtx.sampleRate);
+      if (freq > 115 && freq < 700) {
+        let closest = null;
+        let minDiff = Infinity;
+        NOTES_DATA.forEach((n) => {
+          const d = Math.abs(n.freq - freq);
+          if (d < minDiff) {
+            minDiff = d;
+            closest = n;
+          }
+        });
+        const now = performance.now();
+        if (closest && minDiff < 8 && (closest.id !== lastDetectedNote || now - lastDetectTime > 550)) {
+          lastDetectedNote = closest.id;
+          lastDetectTime = now;
+          handleUserNoteTrigger(closest.id);
+        }
+      }
+      micRafId = requestAnimationFrame(detectPitchLoop);
+    }
+
+    document.getElementById('active-input-label').textContent = '🎙️ Mic Activo';
+    setCoachMessage('🎙️ Escucha por micrófono activa. Toca una nota clara en tu piano acústico o teclado para detectarla.');
+    detectPitchLoop();
+  } catch (e) {
+    setCoachMessage('⚠️ Permiso de micrófono no concedido. Usando Teclado PC / Pantalla.');
+  }
+}
+
+function autoCorrelate(buf, sampleRate) {
+  let rms = 0;
+  for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
+  rms = Math.sqrt(rms / buf.length);
+  if (rms < 0.03) return -1;
+
+  let c = new Array(buf.length).fill(0);
+  for (let i = 0; i < buf.length; i++) {
+    for (let j = 0; j < buf.length - i; j++) {
+      c[i] = c[i] + buf[j] * buf[j + i];
+    }
+  }
+  let d = 0;
+  while (c[d] > c[d + 1]) d++;
+  let maxval = -1;
+  let maxpos = -1;
+  for (let i = d; i < buf.length; i++) {
+    if (c[i] > maxval) {
+      maxval = c[i];
+      maxpos = i;
+    }
+  }
+  return sampleRate / maxpos;
+}
+
+// ==================== GAMIFICACIÓN, CRONÓMETRO Y ROADMAP ====================
+function addXP(amount) {
+  state.xp += amount;
+  localStorage.setItem('kp_xp', String(state.xp));
+  document.getElementById('xp-count').textContent = state.xp;
+
+  const rankEl = document.getElementById('user-rank');
+  if (state.xp >= 600) rankEl.textContent = 'Band Leader';
+  else if (state.xp >= 350) rankEl.textContent = 'Chord Ninja';
+  else if (state.xp >= 180) rankEl.textContent = 'Groove Maker';
+  else rankEl.textContent = 'Rookie';
+}
+
+function unlockBadge(badgeKey) {
+  if (!state.unlockedBadges.has(badgeKey)) {
+    state.unlockedBadges.add(badgeKey);
+    localStorage.setItem('kp_badges', JSON.stringify([...state.unlockedBadges]));
+    addXP(50);
+  }
+  document.querySelectorAll('.badge-item').forEach((el) => {
+    el.classList.toggle('unlocked', state.unlockedBadges.has(el.dataset.badge));
+  });
+  document.getElementById('badges-count').textContent = `${state.unlockedBadges.size} / 6`;
+}
+
+function setCoachMessage(html) {
+  const el = document.getElementById('coach-message');
+  if (el) el.innerHTML = html;
+}
+
+function switchRoutineBlock(blockNum) {
+  state.activeBlock = Number(blockNum);
+  const durations = { 1: 300, 2: 600, 3: 600, 4: 300 };
+  state.timerSeconds = durations[state.activeBlock] || 300;
+  updateTimerDisplay();
+
+  document.querySelectorAll('.routine-pill').forEach((btn) => {
+    btn.classList.toggle('active', Number(btn.dataset.block) === state.activeBlock);
+  });
+
+  document.querySelectorAll('.block-content').forEach((panel) => {
+    panel.classList.toggle('active', Number(panel.dataset.blockPanel) === state.activeBlock);
+  });
+
+  // Parar reproducciones automáticas al cambiar de bloque
+  state.songPlaying = false;
+  state.jamRunning = false;
+  document.getElementById('song-play-btn').textContent = '▶ Reproducir Guía Interactiva';
+  document.getElementById('jam-toggle-btn').textContent = '🔥 Lanzar Banda en Vivo (C - G - Am - F)';
+
+  if (state.activeBlock === 1) {
+    loadBlock1Exercise(state.b1Mode);
+  } else if (state.activeBlock === 2) {
+    loadBlock2Mode(state.b2Mode);
+  } else if (state.activeBlock === 3) {
+    state.songStepIndex = 0;
+    loadSongTargetStep();
+    setCoachMessage('🎵 Bloque 3 (Estudio de Canción): Practica primero con manos separadas y usa el Modo Bucle (Compases 1–2) antes de subir la velocidad.');
+  } else if (state.activeBlock === 4) {
+    applyChordSelection(false);
+    setCoachMessage('🎸 Bloque 4 (Jam Session): Lanza la banda en vivo y toca cualquier tecla blanca al ritmo del bajo. ¡En Do Mayor todas las teclas blancas armonizan!');
+  }
+}
+
+function updateTimerDisplay() {
+  const m = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
+  const s = String(state.timerSeconds % 60).padStart(2, '0');
+  document.getElementById('timer-display').textContent = `${m}:${s}`;
+}
+
+function renderRoadmapView() {
+  const container = document.getElementById('roadmap-weeks-container');
+  if (!container) return;
+
+  let totalMilestones = 0;
+  container.innerHTML = ROADMAP_WEEKS.map((w) => {
+    const rows = w.milestones
+      .map((m) => {
+        totalMilestones++;
+        const checked = state.completedMilestones.has(m.id) ? 'checked' : '';
+        return `
+          <div class="milestone-row">
+            <div class="milestone-left">
+              <input type="checkbox" data-milestone-id="${m.id}" ${checked} />
+              <div>
+                <div class="milestone-day">${m.days}</div>
+                <div class="milestone-desc">${m.desc}</div>
+              </div>
+            </div>
+            <button class="chip-btn" data-launch-block="${m.block}" data-launch-action="${m.action}">
+              Ir al Estudio →
+            </button>
+          </div>
+        `;
+      })
+      .join('');
+
+    return `
+      <div class="week-card">
+        <h3>${w.title}</h3>
+        <div class="milestone-list">${rows}</div>
+      </div>
+    `;
+  }).join('');
+
+  const doneCount = state.completedMilestones.size;
+  const pct = Math.round((doneCount / totalMilestones) * 100);
+  document.getElementById('roadmap-pct').textContent = `${pct}% (${doneCount} / ${totalMilestones} Hitos)`;
+  document.getElementById('roadmap-bar-fill').style.width = `${pct}%`;
+
+  // Eventos de checkboxes y botones de lanzamiento
+  container.querySelectorAll('[data-milestone-id]').forEach((chk) => {
+    chk.addEventListener('change', () => {
+      const id = chk.dataset.milestoneId;
+      if (chk.checked) {
+        state.completedMilestones.add(id);
+        addXP(35);
+      } else {
+        state.completedMilestones.delete(id);
+      }
+      localStorage.setItem('kp_milestones', JSON.stringify([...state.completedMilestones]));
+      renderRoadmapView();
+    });
+  });
+
+  container.querySelectorAll('[data-launch-block]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const block = Number(btn.dataset.launchBlock);
+      const action = btn.dataset.launchAction;
+
+      // Cambiar a vista Estudio
+      document.querySelector('[data-view="studio"]').click();
+      switchRoutineBlock(block);
+
+      if (block === 1) loadBlock1Exercise(action);
+      if (block === 2) loadBlock2Mode(action);
+      if (block === 3 && SONGS_DB[action]) {
+        state.selectedSong = action;
+        document.getElementById('song-select').value = action;
+        state.songStepIndex = 0;
+        loadSongTargetStep();
+      }
+    });
+  });
+}
+
+// ==================== INICIALIZACIÓN Y EVENTOS ====================
+window.addEventListener('DOMContentLoaded', () => {
+  renderPianoKeyboard();
+  loadBlock1Exercise('right5');
+  renderRoadmapView();
+  unlockBadge('c4');
+  addXP(0);
+  restartPulseEngine();
+  startDualCanvasLoop();
+  enableWebMIDI(true);
+
+  // Teclado físico de la computadora
+  window.addEventListener('keydown', (e) => {
+    if (e.repeat || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    const k = e.key.toLowerCase();
+    const noteObj = NOTE_BY_KEY[k];
+    if (noteObj) {
+      handleUserNoteTrigger(noteObj.id, 0.88);
+    }
+  });
+
+  // Onboarding: Selección de Entrada y Vibe
+  document.querySelectorAll('#onboard-input-options .option-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#onboard-input-options .option-btn').forEach((b) => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.inputMode = btn.dataset.input;
+      if (state.inputMode === 'midi') enableWebMIDI(false);
+      if (state.inputMode === 'mic') enableMicrophonePitch();
+    });
+  });
+
+  document.querySelectorAll('#onboard-vibe-options .option-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#onboard-vibe-options .option-btn').forEach((b) => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.bandStyle = btn.dataset.vibe;
+      document.getElementById('band-style-select').value = state.bandStyle;
+    });
+  });
+
+  document.getElementById('onboarding-c4-btn').addEventListener('click', () => {
+    handleUserNoteTrigger('C4', 0.9);
+    playBassAndPad('C3', ['C4', 'E4', 'G4']);
+  });
+
+  document.getElementById('start-app-btn').addEventListener('click', () => {
+    document.getElementById('onboarding-modal').classList.remove('active');
+    handleUserNoteTrigger('C4', 0.9);
+    if (state.inputMode === 'midi') enableWebMIDI(false);
+    else if (state.inputMode === 'mic') enableMicrophonePitch();
+    else document.getElementById('active-input-label').textContent = 'Teclado PC';
+  });
+
+  document.getElementById('input-mode-btn').addEventListener('click', () => {
+    document.getElementById('onboarding-modal').classList.add('active');
+  });
+
+  // Navegación entre vistas (Estudio / Roadmap / Ergonomía)
+  document.querySelectorAll('.subtab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.subtab').forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      const target = tab.dataset.view;
+      document.querySelectorAll('.view-section').forEach((sec) => {
+        sec.classList.toggle('active', sec.id === `view-${target}`);
+      });
+    });
+  });
+
+  // Navegación de los 4 Bloques de Rutina Diaria
+  document.querySelectorAll('.routine-pill').forEach((pill) => {
+    pill.addEventListener('click', () => switchRoutineBlock(pill.dataset.block));
+  });
+
+  // Cronómetro de 30 minutos
+  document.getElementById('timer-toggle-btn').addEventListener('click', (e) => {
+    state.timerRunning = !state.timerRunning;
+    e.currentTarget.textContent = state.timerRunning ? '⏸' : '▶';
+    if (state.timerRunning) {
+      state.timerInterval = setInterval(() => {
+        if (state.timerSeconds > 0) {
+          state.timerSeconds--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(state.timerInterval);
+          state.timerRunning = false;
+          addXP(100);
+          const nextBlock = state.activeBlock < 4 ? state.activeBlock + 1 : 1;
+          switchRoutineBlock(nextBlock);
+        }
+      }, 1000);
+    } else {
+      clearInterval(state.timerInterval);
+    }
+  });
+
+  document.getElementById('timer-reset-btn').addEventListener('click', () => {
+    clearInterval(state.timerInterval);
+    state.timerRunning = false;
+    document.getElementById('timer-toggle-btn').textContent = '▶';
+    switchRoutineBlock(state.activeBlock);
+  });
+
+  // Bloque 1: Checkboxes de postura y modos
+  const postureChecks = ['chk-elbows', 'chk-shoulders', 'chk-wrists'];
+  postureChecks.forEach((id) => {
+    document.getElementById(id).addEventListener('change', () => {
+      const allDone = postureChecks.every((cid) => document.getElementById(cid).checked);
+      if (allDone) {
+        unlockBadge('posture');
+        setCoachMessage('🧘 ¡Alineación Corporal Perfecta! Codos libres, hombros bajos y muñecas elásticas. ¡A tocar la escala de 5 dedos!');
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-b1-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => loadBlock1Exercise(btn.dataset.b1Mode));
+  });
+
+  document.getElementById('b1-start-scale-btn').addEventListener('click', () => {
+    loadBlock1Exercise('right5');
+    handleUserNoteTrigger('C4');
+  });
+
+  // Bloque 2: Modos, Tríadas e Inversiones
+  document.querySelectorAll('[data-b2-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => loadBlock2Mode(btn.dataset.b2Mode));
+  });
+
+  document.querySelectorAll('.chord-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.selectedChord = btn.dataset.chord;
+      if (state.b2Mode === 'smart') {
+        const smartInvMap = { C: 0, G: 1, Am: 0, F: 2, Dm: 0, Em: 1 };
+        state.selectedInversion = smartInvMap[state.selectedChord] ?? 0;
+      }
+      applyChordSelection(true);
+    });
+  });
+
+  document.querySelectorAll('.inv-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.selectedInversion = Number(btn.dataset.inv);
+      applyChordSelection(true);
+    });
+  });
+
+  document.getElementById('play-selected-chord-btn').addEventListener('click', () => {
+    applyChordSelection(true);
+  });
+
+  // Bloque 3: Canción, Manos Separadas y Looping
+  document.getElementById('song-select').addEventListener('change', (e) => {
+    state.selectedSong = e.target.value;
+    const song = SONGS_DB[state.selectedSong];
+    state.meter = song.meter;
+    document.getElementById('meter-select').value = String(song.meter);
+    state.songStepIndex = 0;
+    state.loopRepCount = 0;
+    document.getElementById('loop-rep-count').textContent = '0';
+    loadSongTargetStep();
+    restartPulseEngine();
+  });
+
+  document.querySelectorAll('[data-hand]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-hand]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.handMode = btn.dataset.hand;
+      loadSongTargetStep();
+    });
+  });
+
+  document.querySelectorAll('[data-loop]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-loop]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.loopMode = btn.dataset.loop;
+      state.songStepIndex = state.loopMode === 'm34' ? 8 : 0;
+      loadSongTargetStep();
+    });
+  });
+
+  document.getElementById('song-play-btn').addEventListener('click', (e) => {
+    state.songPlaying = !state.songPlaying;
+    e.currentTarget.textContent = state.songPlaying ? '⏹ Detener Guía' : '▶ Reproducir Guía Interactiva';
+    if (state.songPlaying) {
+      state.jamRunning = false;
+      unlockBadge('loop');
+    }
+  });
+
+  // Bloque 4: Jam Session & Grabadora
+  document.getElementById('jam-toggle-btn').addEventListener('click', (e) => {
+    state.jamRunning = !state.jamRunning;
+    e.currentTarget.textContent = state.jamRunning
+      ? '⏹ Detener Banda en Vivo'
+      : '🔥 Lanzar Banda en Vivo (C - G - Am - F)';
+    if (state.jamRunning) {
+      state.songPlaying = false;
+      state.jamBarIndex = 0;
+      unlockBadge('jam');
+    }
+  });
+
+  document.getElementById('jam-record-btn').addEventListener('click', (e) => {
+    state.isRecording = !state.isRecording;
+    if (state.isRecording) {
+      state.recordedNotes = [];
+      state.recordStartTime = performance.now();
+      e.currentTarget.textContent = '⏹ Detener Grabación';
+      e.currentTarget.classList.add('active');
+    } else {
+      e.currentTarget.textContent = '⏺ Grabar Mi Impro';
+      e.currentTarget.classList.remove('active');
+      document.getElementById('jam-replay-btn').disabled = state.recordedNotes.length === 0;
+    }
+  });
+
+  document.getElementById('jam-replay-btn').addEventListener('click', () => {
+    state.recordedNotes.forEach((item) => {
+      setTimeout(() => handleUserNoteTrigger(item.noteId), item.timeOffset);
+    });
+  });
+
+  // Toggles de Visualización Dual y Sustain
+  document.getElementById('toggle-mnemonic-btn').addEventListener('click', (e) => {
+    state.showMnemonic = !state.showMnemonic;
+    e.currentTarget.classList.toggle('active', state.showMnemonic);
+    e.currentTarget.textContent = `🎼 Guía FACE / Claves: ${state.showMnemonic ? 'ON' : 'OFF'}`;
+  });
+
+  document.getElementById('toggle-labels-btn').addEventListener('click', (e) => {
+    state.showKeyLabels = !state.showKeyLabels;
+    e.currentTarget.classList.toggle('active', state.showKeyLabels);
+    e.currentTarget.textContent = `🏷️ Etiquetas C/Do: ${state.showKeyLabels ? 'ON' : 'OFF'}`;
+    document.getElementById('piano-keyboard').classList.toggle('hide-labels', !state.showKeyLabels);
+  });
+
+  document.getElementById('sustain-toggle').addEventListener('change', (e) => {
+    state.sustain = e.target.checked;
+  });
+
+  // Controles de Tempo y Metrónomo
+  const bpmSlider = document.getElementById('bpm-slider');
+  bpmSlider.addEventListener('input', (e) => {
+    state.bpm = Number(e.target.value);
+    document.getElementById('bpm-label').textContent = `${state.bpm} BPM`;
+    restartPulseEngine();
+  });
+
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.bpm = Number(btn.dataset.bpm);
+      bpmSlider.value = String(state.bpm);
+      document.getElementById('bpm-label').textContent = `${state.bpm} BPM`;
+      restartPulseEngine();
+    });
+  });
+
+  document.getElementById('metronome-toggle-btn').addEventListener('click', (e) => {
+    state.metronomeActive = !state.metronomeActive;
+    e.currentTarget.classList.toggle('active', state.metronomeActive);
+    e.currentTarget.textContent = state.metronomeActive ? '🔔 Metrónomo: ACTIVO' : '🔔 Activar Metrónomo Sonoro';
+  });
+
+  document.getElementById('meter-select').addEventListener('change', (e) => {
+    state.meter = Number(e.target.value);
+    state.currentBeat = 1;
+    restartPulseEngine();
+  });
+
+  // Mezclador de Banda Multipista
+  document.getElementById('band-style-select').addEventListener('change', (e) => {
+    state.bandStyle = e.target.value;
+  });
+
+  document.querySelectorAll('.track-mute-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const t = btn.dataset.track;
+      state.tracks[t].active = !state.tracks[t].active;
+      btn.classList.toggle('active', state.tracks[t].active);
+    });
+  });
+
+  document.querySelectorAll('.track-vol').forEach((slider) => {
+    slider.addEventListener('input', (e) => {
+      const t = slider.dataset.trackVol;
+      state.tracks[t].vol = Number(e.target.value) / 100;
+    });
+  });
+});
+
+</script>
+</body>
+</html>
+
