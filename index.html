@@ -148,6 +148,9 @@
       <button id="input-mode-btn" class="stat-chip input-chip" title="Cambiar método de entrada o abrir Onboarding">
         🎹 <span id="active-input-label">Teclado PC</span>
       </button>
+      <button id="beginner-mode-btn" class="stat-chip beginner-chip" title="Repasar la introducción guiada nota por nota">
+        🎵 Canción Guiada
+      </button>
     </div>
   </header>
 
@@ -712,6 +715,28 @@
       </div>
     </section>
   </main>
+
+  <!-- MODO PRINCIPIANTE TOTAL: introducción guiada, sin jerga, una canción real nota por nota -->
+  <div id="beginner-mode-overlay" class="modal-overlay beginner-overlay">
+    <div class="modal-card beginner-card">
+      <a id="beginner-skip-link" class="beginner-skip-link" href="#">Saltar introducción →</a>
+
+      <div id="beginner-play-view">
+        <div class="brand-badge">🎵 Tu primera canción</div>
+        <div id="beginner-progress-dots" class="beginner-progress-dots"></div>
+        <h1 id="beginner-prompt-title" class="beginner-prompt-title">Toca el DO (C)</h1>
+        <p id="beginner-prompt-hint" class="beginner-prompt-hint">Busca el grupo de 2 teclas negras: la tecla blanca justo antes es el Do.</p>
+        <div id="beginner-keyboard-mini" class="beginner-keyboard-mini"></div>
+      </div>
+
+      <div id="beginner-celebration" class="beginner-celebration">
+        <div class="beginner-celebration-emoji">🌟</div>
+        <h1 class="beginner-prompt-title">¡Tocaste tu primera canción!</h1>
+        <p class="beginner-prompt-hint">Himno a la Alegría — nota por nota, sin trucos. Así se siente avanzar de verdad.</p>
+        <button id="beginner-celebration-enter-btn" class="primary-cta-btn">🚀 Entrar al Estudio Completo</button>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js?v=lyrics1"></script>
 </body>

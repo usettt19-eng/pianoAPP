@@ -668,6 +668,11 @@ const SONGS_DB = {
   }
 };
 
+// ==================== MODO PRINCIPIANTE TOTAL: canción guiada sin teoría ====================
+// Usa la frase inicial de "Himno a la Alegría" (SONGS_DB.ode) para que la primera experiencia
+// sea tocar una canción real nota por nota, sin jerga de acordes ni cifrado.
+const BEGINNER_STEPS = SONGS_DB.ode.steps.map((s) => ({ note: s.rh.note, lyric: s.lyric }));
+
 // ==================== ROADMAP DE 30 DÍAS ====================
 const ROADMAP_WEEKS = [
   {
@@ -1087,12 +1092,136 @@ function updateKeyboardHighlights() {
   });
 }
 
+// ==================== MODO PRINCIPIANTE TOTAL ====================
+// Introducción guiada nota-por-nota para quien nunca tocó un piano: sin jerga, sin bloques,
+// sin mezclador. Reutiliza el mismo pipeline de entrada (MIDI/teclado PC/micrófono) que ya
+// alimenta handleUserNoteTrigger, así que detecta la nota correcta sin importar el dispositivo.
+function renderBeginnerMiniKeyboard() {
+  const container = document.getElementById('beginner-keyboard-mini');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const octaveNotes = ALL_PIANO_NOTES.filter((n) => n.midi >= 60 && n.midi <= 72); // C4–C5
+  const whiteNotes = octaveNotes.filter((n) => !n.isBlack);
+  const whiteElByName = {};
+
+  whiteNotes.forEach((note) => {
+    const keyEl = document.createElement('div');
+    keyEl.className = 'beginner-key beginner-key-white';
+    keyEl.dataset.bnote = note.id;
+    keyEl.innerHTML = `<span class="beginner-key-label">${note.solfege}</span>`;
+    keyEl.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      handleUserNoteTrigger(note.id, 0.88);
+    });
+    container.appendChild(keyEl);
+    whiteElByName[note.id] = keyEl;
+  });
+
+  octaveNotes.filter((n) => n.isBlack).forEach((bNote) => {
+    const baseName = bNote.id.replace('#', '');
+    const baseEl = whiteElByName[baseName];
+    if (!baseEl) return;
+    const bEl = document.createElement('div');
+    bEl.className = 'beginner-key beginner-key-black';
+    bEl.dataset.bnote = bNote.id;
+    bEl.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      handleUserNoteTrigger(bNote.id, 0.88);
+    });
+    baseEl.appendChild(bEl);
+  });
+}
+
+function updateBeginnerProgressDots() {
+  const wrap = document.getElementById('beginner-progress-dots');
+  if (!wrap) return;
+  wrap.innerHTML = BEGINNER_STEPS.map((_, i) =>
+    `<span class="beginner-dot${i < state.beginnerStepIndex ? ' filled' : ''}"></span>`
+  ).join('');
+}
+
+function renderBeginnerStep() {
+  const step = BEGINNER_STEPS[state.beginnerStepIndex];
+  const titleEl = document.getElementById('beginner-prompt-title');
+  const hintEl = document.getElementById('beginner-prompt-hint');
+  if (!step || !titleEl) return;
+
+  const noteObj = NOTE_BY_ID[step.note];
+  titleEl.textContent = `Toca el ${noteObj.solfege} (${noteObj.name.replace(/\d/, '')})`;
+  if (hintEl) {
+    hintEl.textContent = state.beginnerStepIndex === 0
+      ? 'Busca el grupo de 2 teclas negras: la tecla blanca justo antes es el Do.'
+      : `Letra de la canción: "${step.lyric.replace(/-/g, '')}"`;
+  }
+
+  document.querySelectorAll('.beginner-key').forEach((el) => {
+    el.classList.remove('beginner-target');
+    if (el.dataset.bnote === step.note) el.classList.add('beginner-target');
+  });
+  updateBeginnerProgressDots();
+}
+
+function startBeginnerMode() {
+  state.beginnerModeActive = true;
+  state.beginnerStepIndex = 0;
+  const overlay = document.getElementById('beginner-mode-overlay');
+  if (overlay) overlay.classList.add('active');
+  document.getElementById('beginner-celebration')?.classList.remove('active');
+  document.getElementById('beginner-play-view')?.classList.remove('hidden-view');
+  renderBeginnerMiniKeyboard();
+  renderBeginnerStep();
+}
+
+function handleBeginnerNoteInput(noteId) {
+  const step = BEGINNER_STEPS[state.beginnerStepIndex];
+  if (!step) return;
+  const pressedKeyEl = document.querySelector(`.beginner-key[data-bnote="${noteId}"]`);
+
+  if (noteId === step.note) {
+    if (pressedKeyEl) {
+      pressedKeyEl.classList.add('beginner-correct-flash');
+      setTimeout(() => pressedKeyEl.classList.remove('beginner-correct-flash'), 450);
+    }
+    state.beginnerStepIndex++;
+    updateBeginnerProgressDots();
+    if (state.beginnerStepIndex >= BEGINNER_STEPS.length) {
+      setTimeout(finishBeginnerSong, 500);
+    } else {
+      setTimeout(renderBeginnerStep, 550);
+    }
+  } else if (pressedKeyEl) {
+    pressedKeyEl.classList.add('beginner-wrong-shake');
+    setTimeout(() => pressedKeyEl.classList.remove('beginner-wrong-shake'), 400);
+    const hintEl = document.getElementById('beginner-prompt-hint');
+    if (hintEl) hintEl.textContent = '¡Casi! Prueba otra vez 🙂';
+  }
+}
+
+function finishBeginnerSong() {
+  document.getElementById('beginner-play-view')?.classList.add('hidden-view');
+  document.getElementById('beginner-celebration')?.classList.add('active');
+}
+
+function closeBeginnerMode() {
+  state.beginnerModeActive = false;
+  localStorage.setItem('kp_onboarding_completed', '1');
+  document.getElementById('beginner-mode-overlay')?.classList.remove('active');
+}
+
 // ==================== DISPARO DE NOTAS DEL USUARIO ====================
 function handleUserNoteTrigger(noteId, velocity = 0.9, holdMode = false) {
   const noteObj = NOTE_BY_ID[noteId];
   if (!noteObj) return;
 
   playPianoNote(noteId, velocity, 0.85, false);
+
+  // Si el usuario está en Modo Principiante Total, todo el flujo normal queda en pausa
+  if (state.beginnerModeActive) {
+    handleBeginnerNoteInput(noteId);
+    return;
+  }
 
   // Si el usuario está en modo Auto-Calibración de su teclado físico MIDI (Paso 1 o 2)
   if (state.calibrationStep === 1) {
@@ -2368,6 +2497,23 @@ window.addEventListener('DOMContentLoaded', () => {
     if (state.inputMode === 'midi') enableWebMIDI(false);
     else if (state.inputMode === 'mic') enableMicrophonePitch();
     else document.getElementById('active-input-label').textContent = 'Teclado PC';
+
+    // Primera vez: introducción guiada de una canción completa, sin teoría ni jerga.
+    if (!localStorage.getItem('kp_onboarding_completed')) {
+      startBeginnerMode();
+    }
+  });
+
+  document.getElementById('beginner-skip-link')?.addEventListener('click', () => {
+    closeBeginnerMode();
+  });
+
+  document.getElementById('beginner-celebration-enter-btn')?.addEventListener('click', () => {
+    closeBeginnerMode();
+  });
+
+  document.getElementById('beginner-mode-btn')?.addEventListener('click', () => {
+    startBeginnerMode();
   });
 
   document.getElementById('input-mode-btn').addEventListener('click', () => {
