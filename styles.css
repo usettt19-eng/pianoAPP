@@ -2231,3 +2231,24 @@ body {
   font-size: 3.2rem;
   margin-bottom: 14px;
 }
+
+
+/* ==================== VISTA SIMPLE (principiantes/niños) ==================== */
+.view-mode-chip {
+  cursor: pointer;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.view-mode-chip:hover {
+  background: var(--emerald-soft);
+}
+
+body.simple-view .subnav,
+body.simple-view .routine-hud,
+body.simple-view .exercise-selector,
+body.simple-view .dual-visualizer-card,
+body.simple-view .tempo-card,
+body.simple-view .mixer-card,
+body.simple-view .achievements-card {
+  display: none !important;
+}

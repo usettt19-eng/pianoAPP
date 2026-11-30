@@ -1205,9 +1205,29 @@ function finishBeginnerSong() {
 }
 
 function closeBeginnerMode() {
+  const isFirstTime = !localStorage.getItem('kp_onboarding_completed');
   state.beginnerModeActive = false;
   localStorage.setItem('kp_onboarding_completed', '1');
   document.getElementById('beginner-mode-overlay')?.classList.remove('active');
+
+  // A quien recién hace la introducción guiada le mostramos primero la Vista Simple
+  // del Estudio (sin mezclador/metrónomo/pestañas avanzadas). No afecta a usuarios
+  // que ya usaban la app antes de este cambio.
+  if (isFirstTime && localStorage.getItem('kp_simple_view') === null) {
+    state.simpleViewActive = true;
+    localStorage.setItem('kp_simple_view', '1');
+    applyViewMode();
+  }
+}
+
+// ==================== VISTA SIMPLE DEL ESTUDIO ====================
+// Oculta mezclador, metrónomo, logros, subnav y el selector de sub-modos del Bloque 1,
+// dejando solo: instrucción del Coach, teclado y visor de progreso. Reutiliza el mismo
+// estado/lógica de ejercicios existente — no duplica nada, solo oculta paneles por CSS.
+function applyViewMode() {
+  document.body.classList.toggle('simple-view', !!state.simpleViewActive);
+  const btn = document.getElementById('view-mode-toggle-btn');
+  if (btn) btn.textContent = state.simpleViewActive ? '🖥️ Vista Completa' : '👁️ Vista Simple';
 }
 
 // ==================== DISPARO DE NOTAS DEL USUARIO ====================
@@ -2452,6 +2472,14 @@ window.addEventListener('DOMContentLoaded', () => {
   unlockBadge('c4');
   addXP(0);
   updateStreak();
+  state.simpleViewActive = localStorage.getItem('kp_simple_view') === '1';
+  applyViewMode();
+
+  document.getElementById('view-mode-toggle-btn')?.addEventListener('click', () => {
+    state.simpleViewActive = !state.simpleViewActive;
+    localStorage.setItem('kp_simple_view', state.simpleViewActive ? '1' : '0');
+    applyViewMode();
+  });
   restartPulseEngine();
   startDualCanvasLoop();
   enableWebMIDI(true);
